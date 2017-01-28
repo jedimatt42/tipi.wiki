@@ -75,5 +75,37 @@ The raspberry pi may also be extremely busy at times.. so it needs to be able to
 
 The sequence presented in Pattern 2 should work in either direction. 
 
+## C Code
 
+Assuming we have addresses for the hardware IO ports defined as such:
+
+```C
+volatile char* ti_data = (char*) 0x5fff;
+volatile char* ti_control = (char*) 0x5ffd;
+volatile char* rpi_data = (char*) 0x5ffb;
+volatile char* rpi_control = (char*) 0x5ff9;
+#define ACK_MASK = 0x03
+```
+
+### Writing a byte:
+```C
+char next_syn = *rpi_control; // read last ack to get counter
+next_syn &= ACK_MASK;
+*ti_data = 0x55;
+*ti_control = next_syn;
+while ( (*rpi_control & ACK_MASK) != next_syn ) {
+  // wait
+}
+```
+
+### Reading a byte:
+```C
+char next_ack = 0;
+char prev_syn = 0; // this must be established...
+do { 
+  next_ack = *rpi_control & ACK_MASK;
+} while ( prev_syn == next_ack );
+char some_data = *rpi_data;
+*ti_control = next_ack;
+```
 
