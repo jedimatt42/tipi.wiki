@@ -90,7 +90,7 @@ volatile char* rpi_control = (char*) 0x5ff9;
 ### Writing a byte:
 ```C
 char next_syn = *rpi_control; // read last ack to get counter
-next_syn &= ACK_MASK;
+next_syn = (next_syn + 1) & ACK_MASK; // increment the counter, with role over. 
 *ti_data = 0x55;
 *ti_control = next_syn;
 while ( (*rpi_control & ACK_MASK) != next_syn ) {
