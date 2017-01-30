@@ -12,11 +12,11 @@ We have a goal of devising a solution that can be driven by the TI side so the R
 
 ## Looking at existing protocols, like serial handshaking:
 
-* 0. XON and XOFF software flow control: Requires escape sequences... 
-* 1. CTS and RTS signals: Requires on chip buffering. Not applicable.
-* 2. Syn and Ack: (from tcp) requires counter to differentiate acks.
-* 3. Strobe and Ack: (from PIO) Solitary Ack bit has a timing contraint.
-* 4. Strobe and Ack and Busy: (from more PIO) I'm not 100% on the sequence of this yet. 
+0. XON and XOFF software flow control: Requires escape sequences... 
+1. CTS and RTS signals: Requires on chip buffering. Not applicable.
+2. Syn and Ack: (from tcp) requires counter to differentiate acks.
+3. Strobe and Ack: (from PIO) Solitary Ack bit has a timing contraint.
+4. Strobe and Ack and Busy: (from more PIO) I'm not 100% on the sequence of this yet. 
 
 We did some work using something like pattern 0. We have a FIFO of length 1 in both directions, logically speaking. This just doesn't really work for this scale. We would have too many issues missing flow control in the data stream.
 
