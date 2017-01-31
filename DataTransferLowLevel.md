@@ -73,39 +73,58 @@ We want the TI to be able to be as slow at receiving as it wants... You should b
 e
 The raspberry pi may also be extremely busy at times.. so it needs to be able to read data extremely slowly as well. This suggests we should be able to employ a symmetric model. 
 
-The sequence presented in Pattern 2 should work in either direction. 
+The sequence presented in Pattern 2 should work in either direction. *However*, we want the drive to come from the TI. So receiving data should be different.
+
+*This is untested theory*
+
+Simplified send protocol (TI-99/4A perspective):
+
+* write data
+* write syn-counter
+* poll(read) for matching ack-counter
+
+Simplified read protocol (TI-99/4A perspective):
+
+* write syn-counter
+* poll for matching ack-counter
+* read data
 
 ## C Code
 
 Assuming we have addresses for the hardware IO ports defined as such:
 
 ```C
-volatile char* ti_data = (char*) 0x5fff;
-volatile char* ti_control = (char*) 0x5ffd;
-volatile char* rpi_data = (char*) 0x5ffb;
-volatile char* rpi_control = (char*) 0x5ff9;
-#define ACK_MASK = 0x03
+#define TI_DATA *((volatile unsigned char*)0x5fff)
+#define TI_CONTROL *((volatile unsigned char*)0x5ffd)
+#define RPI_DATA *((volatile unsigned char*)0x5ffb)
+#define RPI_CONTROL *((volatile unsigned char*)0x5ff9
+#define ACK_MASK 0x03
+#define SYN_BIT 0x02
+#define SYN_RESET 0x01
+#define DIR_REQUEST_BYTE 0x04
 ```
 
 ### Writing a byte:
 ```C
-char next_syn = *rpi_control; // read last ack to get counter
-next_syn = (next_syn + 1) & ACK_MASK; // increment the counter, with role over. 
-*ti_data = 0x55;
-*ti_control = next_syn;
-while ( (*rpi_control & ACK_MASK) != next_syn ) {
-  // wait
+unsigned char next_syn = SYN_RESET; // More on reset later
+...
+next_syn = (next_syn + 1) & ACK_MASK | SYN_BIT; // increment the counter, with role over. 
+TI_DATA = 0x55; // send whatever byte we want
+TI_CONTROL = next_syn; // notify the byte is ready
+while ( (RPI_CONTROL & ACK_MASK) != next_syn ) {
+  // wait for acknowledgment
 }
 ```
 
 ### Reading a byte:
 ```C
-char next_ack = 0;
-char prev_syn = 0; // this must be established...
-do { 
-  next_ack = *rpi_control & ACK_MASK;
-} while ( prev_syn == next_ack );
-char some_data = *rpi_data;
-*ti_control = next_ack;
+unsigned char next_syn = SYN_RESET; // More on reset later
+...
+next_syn = (next_syn + 1) & ACK_MASK | SYN_BIT | DIR_REQUEST_BYTE;
+TI_CONTROL = next_syn; // notify for a byte request
+while ( (RPI_CONTROL & ACK_MASK) != (next_syn & ACK_MASK) ) {
+  // wait for acknowledgement
+}
+unsigned char data = RPI_DATA;
 ```
 
