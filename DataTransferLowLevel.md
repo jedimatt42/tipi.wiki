@@ -99,16 +99,18 @@ Assuming we have addresses for the hardware IO ports defined as such:
 #define RPI_DATA *((volatile unsigned char*)0x5ffb)
 #define RPI_CONTROL *((volatile unsigned char*)0x5ff9
 #define ACK_MASK 0x03
-#define SYN_BIT 0x02
-#define SYN_RESET 0x01
-#define DIR_REQUEST_BYTE 0x04
+#define SEND_BYTE_REQUEST 0x02
+#define RESET_REQUEST 0x01
+#define READ_BYTE_REQUEST 0x06
 ```
 
 ### Writing a byte:
+A sequence of write byte requests may begin if the counter next_syn is known, or we are starting from a state where syn is not a write byte request, such as a reset request. Sending multiple bytes just needs to increment and roll the LSB of SYN before each request. Note, we write the data before initiating the handshake.
+
 ```C
-unsigned char next_syn = SYN_RESET; // More on reset later
+unsigned char next_syn = SYN_RESET;
 ...
-next_syn = (next_syn + 1) & ACK_MASK | SYN_BIT; // increment the counter, with role over. 
+next_syn = (next_syn + 1) & ACK_MASK | SEND_BYTE_REQUEST; // increment the counter, with role over. 
 TI_DATA = 0x55; // send whatever byte we want
 TI_CONTROL = next_syn; // notify the byte is ready
 while ( (RPI_CONTROL & ACK_MASK) != next_syn ) {
@@ -117,10 +119,11 @@ while ( (RPI_CONTROL & ACK_MASK) != next_syn ) {
 ```
 
 ### Reading a byte:
+Requesting the PI to send a byte works the same as writing, except we read data after the handshake. And we use a request code of 0x06. The RPI only gets to use 2 bits for a response, so we mask off the high bits for the expected request.
 ```C
-unsigned char next_syn = SYN_RESET; // More on reset later
+unsigned char next_syn = RESET_REQUEST;
 ...
-next_syn = (next_syn + 1) & ACK_MASK | SYN_BIT | DIR_REQUEST_BYTE;
+next_syn = (next_syn + 1) & ACK_MASK | READ_BYTE_REQUEST;
 TI_CONTROL = next_syn; // notify for a byte request
 while ( (RPI_CONTROL & ACK_MASK) != (next_syn & ACK_MASK) ) {
   // wait for acknowledgement
@@ -128,3 +131,11 @@ while ( (RPI_CONTROL & ACK_MASK) != (next_syn & ACK_MASK) ) {
 unsigned char data = RPI_DATA;
 ```
 
+### Reset Request:
+We use a well known request value of 0x01. The ack is exactly the same as the request. So no computation is necessary. We still mask the ACK to the least significant 2 bits, as the use of the remaining 2 bits is undefined. Bit 3 is probably going to be reserved for interrupt. 
+```C
+unsigned char next_syn = RESET_REQUEST;
+TI_CONTROL = RESET_REQUEST;
+while( (RPI_CONTROL & ACK_MASK) != RESET_REQUEST ) {
+  // wait for reset ack
+}
