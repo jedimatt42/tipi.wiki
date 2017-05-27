@@ -1,0 +1,152 @@
+# TIPI Hardware Design
+
+TI to Raspberry PI adapter (TIPI) provides the following architectural features:
+
+* 4 CRU output bits
+* 32k DSR ROM
+* 4 bytes of memmory mapped I/O (2 input and 2 output)
+
+## CRU Addressing
+
+The TI-99/4A use TMS9900 CRU to control when peripherals are mapped into the
+primary CPU memory map. CRU addresses are completely orthoginal to the CPU memory 
+addressing. They are effectively 4096 single bit ports. 
+
+TIPI supports CRU address base >1000 thru >1F00. The second nibble of the 
+cru address base can be set by setting the CRUBASE jumper block:
+
+| J1 | J2 | J3 | J4 | CRUBASE | TYPICAL |
+|----|----|----|----|---------|---------|
+| 0  | 0  | 0  | 0  | >1000   |         |
+| 0  | 0  | 0  | 1  | >1100   | TIFDC   |
+| 0  | 0  | 1  | 0  | >1200   |         |
+| 0  | 0  | 1  | 1  | >1300   | RS232-1 |
+| 0  | 1  | 0  | 0  | >1400   |         |
+| 0  | 1  | 0  | 1  | >1500   | RS232-2 |
+| 0  | 1  | 1  | 0  | >1600   |         |
+| 0  | 1  | 1  | 1  | >1700   |         |
+| 1  | 0  | 0  | 0  | >1800   |         |
+| 1  | 0  | 0  | 1  | >1900   |         |
+| 1  | 0  | 1  | 0  | >1A00   |         |
+| 1  | 0  | 1  | 1  | >1B00   |         |
+| 1  | 1  | 0  | 0  | >1C00   |         |
+| 1  | 1  | 0  | 1  | >1D00   |         |
+| 1  | 1  | 1  | 0  | >1E00   |         |
+| 1  | 1  | 1  | 1  | >1F00   |         |
+
+TIPI will use >1000 by default. The TI DSRLNK routine for calling device drivers 
+searches for supporting routines by iterating through the CRUBASE values
+and searching the linked list headers in each device's DSR ROM. When a matching
+routine is found, that routine may 'pass' on handling the request. If it does not
+handle the request and does not alter R11 when returning, then the DSRLNK will 
+continue to search for the next DSR that wishes to handle the request. With this
+feature, we can have DSR routines to intercept DSK1-3 and DSK. The software
+configuration can then control if it is handled or if it is passed on to the 
+standard TIFDC (or other device). 
+
+## CRU 'bits'
+
+TIPI uses 4 CRU bits for the following purposes:
+
+| CRU No | Function     |
+|--------|--------------|
+| 0      | DSR Select   |
+| 1      | RPi Reset    |
+| 2      | DSR Bank A13 |
+| 3      | DSR Bank A14 |
+
+CRU wire number 0 by TI standards is used to page in the DSR ROM for the peripheral.
+For convenience, we will use this to map the IO ports to the Raspberry PI into 
+the TI memory map as well. 
+
+## Memory Map:
+
+| Address       | Function |
+|---------------|----------|
+| >4000 - >5FF7 | DSR ROM  |
+| >5FF9         | RC       |
+| >5FFB         | RD       |
+| >5FFD         | TC       |
+| >5FFF         | TD       |
+
+Notice the DSR rom is cut short by 4 words. The IO is mapped to the top end of the 
+DSR ROM address range, so that it is not likely to interfer with the ROM code.
+Care must be taken to not fill the ROM with required data in the top 4 words, or
+the data will not be accesssible.
+
+RC is the Raspberry PI Control port. It is an input from the Raspberry PI to the TI.
+This is used to signal responses to TI requests. Think of this as an ACK port.
+
+RD is the Raspberry PI Data port. It is an input from the Raspberry PI to the TI. 
+This is used to convey a byte of data. If data is offered, it is always made 
+available before the RC port is updated.
+
+TC is the TI Control port. This is an output from the TI, to signal requests for data
+or signal an offer of data to the Raspberry PI.
+
+TD is the TI Data port. Also an output from the TI.
+
+## DSR ROM
+
+The DSR rom contains standard TI headers that allow the TI operating system to
+lookup the routines that handle the different device names and named functions.
+
+### Level 3
+
+Level 3 IO is performed with standard Peripheral Access Blocks (PAB) that specify
+an opcode, file and buffer attributes, and the full device name/path.
+
+opcodes: OPEN, CLOSE, READ, WRITE, LOAD, SAVE, STATUS are supported.
+
+The following 'level 3' File System Management device names are supported:
+
+* TIPI
+* DSK1
+* DSK2
+* DSK3
+* DSK
+* TP
+
+TIPI refers to the base directory on your Raspberry PI for storing TI-FILES. 
+All storage is underneath TIPI from the host operating system point of view.
+
+DSK1-3 can be mapped. These are soft links that are managed by the host os, by the
+special file TP.DSKMAP or the web interface. If the soft link does not exist then
+the DSR will pass control to the next peripherl.
+
+DSK.xxxxxxx. will search the directories immediatly under TIPI as though they are
+the TIFDC disk volume names. If no matching directory is found, then the DSR will 
+pass control to the next periphal.
+
+TP. is the root device for special files only accessible with level 3 IO. Such as
+TP.DSKMAP for managing legacy drive links.
+
+### Level 2
+
+Level 2 IO assumes the pattern of single character 'subroutine' names (like BASIC 
+CALL routines in the DSR, except the names are 1 character and usually not displayable so BASIC won't accidentally call them.) 
+
+Level 2 IO is a pattern, not a standard. However to maintain compatibility with any
+tool that performs file copy, we'll need to implement simulated direct sector IO
+and direct block IO to the file.  Level 2 IO benefits from the same feature that
+allows the routine to decide to 'pass' on handling it, and cascade to other 
+peripherals. Since we are mapping DSK1-3, we'll use the same level 2 routine names
+that the TIFDC uses. 
+
+This pattern was extended by to include directory support.
+
+For a good description of Level 2 IO, see [Fred Kaal's Documentation](www.ti99-geek.nl/Doc/level2subprograms.html)
+
+Not all Level 2 routines make sense for TIPI to implement. 
+
+| Subroutine | Function         |
+|------------|------------------|
+| >10        | Direct Sector    |
+| >13        | File Rename      |
+| >14        | Direct Input     |
+| >15        | Direct Output    |
+| >17        | Set Current Path |
+| >18        | Create Dir       |
+| >19        | Delete Dir       |
+| >1A        | Rename Dir       |
+
