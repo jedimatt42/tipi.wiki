@@ -34,3 +34,20 @@ python setup.py install
 cd ..
 
 ```
+In tipi/dsr/systemd folder, follow INSTALL.md 
+
+## tmpfs
+
+tipi logs to /var/log/tipi/tipi.log  logging ruins SD-Cards. so there are some file systems that should be moved to linux version of ram disks. 
+
+Edit /etc/fstab and add:
+
+```
+tmpfs    /tmp    tmpfs    defaults,noatime,nosuid,size=100m    0 0
+tmpfs    /var/tmp    tmpfs    defaults,noatime,nosuid,size=30m    0 0
+tmpfs    /var/log    tmpfs    defaults,noatime,nosuid,mode=0755,size=100m    0 0
+```
+
+You may need to reduce log retention as well, depending on your usage. /etc/logrotate.d/rsyslog
+
+
