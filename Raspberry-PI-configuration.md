@@ -23,13 +23,15 @@ git config --global user.email you@email.whatever
 git clone https://github.com/jedimatt42/tipi
 cd tipi
 virtualenv --system-site-packages ENV
+cd ENV/bin/
+source activate
 pip install pycurl
 pip install netifaces
 pip install Adafruit_SSD1306
 pip install Pillow
 pip install pygtail
 pip install crccheck
-cd libtipi
+cd dsr/python/libtipi
 python setup.py install
 cd ..
 
@@ -49,5 +51,4 @@ tmpfs    /var/log    tmpfs    defaults,noatime,nosuid,mode=0755,size=100m    0 0
 ```
 
 You may need to reduce log retention as well, depending on your usage. /etc/logrotate.d/rsyslog
-
 
