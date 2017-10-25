@@ -36,7 +36,7 @@ python setup.py install
 cd ..
 
 ```
-In tipi/dsr/systemd folder, follow INSTALL.md 
+In tipi/dsr/python/systemd folder, follow INSTALL.md 
 
 ## tmpfs
 
