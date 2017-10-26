@@ -31,6 +31,7 @@ pip install Adafruit_SSD1306
 pip install Pillow
 pip install pygtail
 pip install crccheck
+pip install python-magic
 cd dsr/python/libtipi
 python setup.py install
 cd ..
@@ -51,4 +52,3 @@ tmpfs    /var/log    tmpfs    defaults,noatime,nosuid,mode=0755,size=100m    0 0
 ```
 
 You may need to reduce log retention as well, depending on your usage. /etc/logrotate.d/rsyslog
-
