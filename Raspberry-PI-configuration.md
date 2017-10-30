@@ -20,6 +20,7 @@ sudo apt-get install libssl-dev
 sudo apt-get install libjpeg-dev
 git config --global user.name "your name"
 git config --global user.email you@email.whatever
+```
 
 Follow the instructions in INSTALL.md
 
