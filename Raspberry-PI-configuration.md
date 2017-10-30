@@ -20,24 +20,9 @@ sudo apt-get install libssl-dev
 sudo apt-get install libjpeg-dev
 git config --global user.name "your name"
 git config --global user.email you@email.whatever
-git clone https://github.com/jedimatt42/tipi
-cd tipi
-virtualenv --system-site-packages ENV
-cd ENV/bin/
-source activate
-pip install pycurl
-pip install netifaces
-pip install Adafruit_SSD1306
-pip install Pillow
-pip install pygtail
-pip install crccheck
-pip install python-magic
-cd dsr/python/libtipi
-python setup.py install
-cd ..
 
-```
-In tipi/dsr/python/systemd folder, follow INSTALL.md 
+Follow the instructions in INSTALL.md
+
 
 ## tmpfs
 
