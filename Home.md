@@ -68,11 +68,10 @@ For instance, we can load Program Image files from an http url directly, or we c
 
 Initially we used parallel sets of GPIO pins on the Raspberry PI, consuming all pins. This worked, but left us backed into a corner. Instead, we can free up pins by using shift register style IO between the glue logic and the Raspberry PI. 
 
-This has been proven for input from the RPi, but doesn't work yet for output from the TI to the RPi.
-
-**Status** : In trying to make the output shift register work, I've found it time to rewrite all the verilog in a modular format so I can more readily refactory it to a different CPLD later. The current verilog is for a Mojo dev board (Spartan 6/Xilinx) and suffers from me clearly learning verilog as I went. 
+We now use a 10 pin connection to the Raspberry PI, only 7 signals, 2 ground, and an unused spare. 
 
 ## Milestone 6: PCBoard Design
 
-Once the previous milestone is achieved, we can confidently build a pcboard around a Xilinx XC9572XL-QF64 CPLD. 
+PCBoard design is at Rev 2 for sideport attachment to 32k sideport boards. This is final board design for the sideport.
 
+A PEB card design is in progress. 
