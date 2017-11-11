@@ -105,13 +105,13 @@ The following 'level 3' File System Management device names are supported:
 * DSK2
 * DSK3
 * DSK
-* TP
+* PI
 
 TIPI refers to the base directory on your Raspberry PI for storing TI-FILES. 
 All storage is underneath TIPI from the host operating system point of view.
 
 DSK1-3 can be mapped. These are soft links that are managed by the host os, by the
-special file TP.DSKMAP or the web interface. If the soft link does not exist then
+special file PI.DSKMAP or the web interface. If the soft link does not exist then
 the DSR will pass control to the next peripherl.
 
 DSK.xxxxxxx. will search the directories immediatly under TIPI as though they are
