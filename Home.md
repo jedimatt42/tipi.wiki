@@ -1,4 +1,4 @@
-# Welcome to the pi-messaging wiki!
+# Welcome to the TIPI wiki!
 
 Sideport TIPI Rev2 PCBoard design is complete. 
 
