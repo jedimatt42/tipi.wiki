@@ -1,0 +1,22 @@
+# TCP Extension
+
+Represent socket access from Raw extensions. This is registered as 0x22 in RawExtensions.py
+
+## Usage
+
+Send a message starting with 0x22 as the first byte. 
+The second byte should be socket handle number to use
+The third byte is command for handle: 0x01 open, 0x02 close, 0x03 write, 0x04 read
+  
+For 0x01 open / follow with string in the form of "hostname:port". Tipi will return a message of 255 if connected or 0 if failed to connect.
+
+For 0x02 close / no parameters. Tipi will return 255
+
+For 0x03 write / follow with bytes to write to socket. Tipi will return after bytes are written with 255 or 0 if failed to write.
+
+For 0x04 read / follow with max size to read as int (two bytes, [msb,lsb]). Tipi will return message of read socket data no greater than max size.
+
+socket handle numbers are a single byte 0-255
+
+
+
