@@ -1,15 +1,26 @@
 # Raspberry PI setup
 
-## Raspberry PI 3
+## Raspberry PI 
 
-We intend to provide an SD-Card image that can be flashed to your own sd-card, with all of these steps pre-configured.
-After wards, you'll simply need to set timezone, wifi config, and name your TIPI. 
+We provide an SD-Card image that can be flashed to your own sd-card, with all of these steps pre-configured. This is compatible with the following models of PI:
 
-raspi-config
+* PI Zero W
+* PI 3 B
+* PI 3 B Plus
 
-* Setup timezone, locale, etc... none of this matters to TIPI, but it is all about your preferences.
-* Change your pi user password!
-* under interfaces, enable SSH, so you can administer TIPI without keyboard/mouse/display (headless)
+The INSTALL.md file in the source repository contains a guide for creating an sd-card image from scratch.
 
-Follow the instructions in INSTALL.md
+### Design
+
+The PI side of TIPI are several services written in python. 
+
+The following services run as the user 'tipi':
+
+* tipi.service - The PI side of the DSR.
+* tipiweb.service - The flask based Web-UI
+* tipiwatchdog.service - Monitors GPIO pin controlled by the TI-99/4A to trigger killing and restarting the tipi.service.
+
+The remaining service runs as 'root':
+
+* tipisuper.service - monitors special files that tipi.service and tipiweb.service may place in /tmp for special operations.
 

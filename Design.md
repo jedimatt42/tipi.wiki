@@ -34,15 +34,17 @@ cru address base can be set by setting the CRUBASE jumper block:
 | 1  | 1  | 1  | 0  | >1E00   |         |
 | 1  | 1  | 1  | 1  | >1F00   |         |
 
-TIPI will use >1000 by default. The TI DSRLNK routine for calling device drivers 
-searches for supporting routines by iterating through the CRUBASE values
-and searching the linked list headers in each device's DSR ROM. When a matching
-routine is found, that routine may 'pass' on handling the request. If it does not
-handle the request and does not alter R11 when returning, then the DSRLNK will 
-continue to search for the next DSR that wishes to handle the request. With this
-feature, we can have DSR routines to intercept DSK1-3 and DSK. The software
+TIPI will use >1100 by default for sideport models. The TI DSRLNK routine for 
+calling device drivers searches for supporting routines by iterating through the 
+CRUBASE values and searching the linked list headers in each device's DSR ROM. 
+When a matching routine is found, that routine may 'pass' on handling the request. 
+If it does not handle the request and does not alter R11 when returning, then the 
+DSRLNK will continue to search for the next DSR that wishes to handle the request. 
+With this feature, we can have DSR routines to intercept DSK1-3 and DSK. The software
 configuration can then control if it is handled or if it is passed on to the 
 standard TIFDC (or other device). 
+
+For the PEB model, the default CRU base will be >1000. 
 
 ## CRU 'bits'
 
@@ -91,6 +93,14 @@ TD is the TI Data port. Also an output from the TI.
 The DSR rom contains standard TI headers that allow the TI operating system to
 lookup the routines that handle the different device names and named functions.
 
+It is a 32K ROM, CRU bits 2 and 3 control switching in 8k banks. 
+
+If CRU bits 2 and 3 are not-set, then the DSR provides DSK1-4 aliases for level 3
+IO, and level 2 IO routines in the >1x range.
+
+If CRU bits 2 is set, and 3 is not-set, then the DSR provides WSD1 alias for level 3
+IO, and level 2 IO routines in the >4x range.
+
 ### Level 3
 
 Level 3 IO is performed with standard Peripheral Access Blocks (PAB) that specify
@@ -104,6 +114,7 @@ The following 'level 3' File System Management device names are supported:
 * DSK1
 * DSK2
 * DSK3
+* DSK4
 * DSK
 * PI
 
@@ -137,16 +148,25 @@ This pattern was extended by to include directory support.
 
 For a good description of Level 2 IO, see [Fred Kaal's Documentation](www.ti99-geek.nl/Doc/level2subprograms.html)
 
-Not all Level 2 routines make sense for TIPI to implement. 
+Not all Level 2 routines make sense for TIPI to implement. The following standard TIFDC routines are NOT implemented:
 
 | Subroutine | Function         |
 |------------|------------------|
 | >10        | Direct Sector    |
+
+The following standard TIFDC routines are implemented:
+
+| Subroutine | Function         |
+|------------|------------------|
 | >13        | File Rename      |
 | >14        | Direct Input     |
 | >15        | Direct Output    |
+| >16        | VDP Buffers      |
 | >17        | Set Current Path |
 | >18        | Create Dir       |
 | >19        | Delete Dir       |
 | >1A        | Rename Dir       |
+
+Alternatively if CRU bit 3 is set, the implemented routines have >30 added to their single character names to match
+those used by Myarc HFDC harddrives.
 
