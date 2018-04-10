@@ -25,6 +25,8 @@ interacted with a digital data and address bus.
 My goal with TIPI is PEB card form factor. The firmware is all designed to work along side traditional 4A
 expansion cards. I built the sideport TIPI as a stepping stone to learn how to build the PEB card TIPI.
 
+And, I wanted an open-source platform for people to build upon. 
+
 ## TIPI is not a Floppy disk drive emulator
 
 I didn't build TIPI for replication of previous existing hardware. The only reason it even has devices named
