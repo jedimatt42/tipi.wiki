@@ -46,4 +46,32 @@ A: '.' dot. The device name terminator is also used as the directory separater. 
 
 A: Yes!  The volume name of anything using the "TIPI." or "DSK4." device name is "TIPI". However, the volume name of "DSK1." if it is mapped to "GAMES.EA5" would be "EA5"
 
+## Q: What is the default root password for the PI sd-card image?
+
+A: There is none. Use sudo.
+
+## Q: What is are the default login credentials for the PI sd-card image?
+
+A: login: tipi, password: tipi
+
+To change, login with either the provided TELNET client on the TI, or SSH in, and use the 'passwd' command.
+
+## Q: What is the default 'pi' user password?
+
+A: 'raspberry'
+
+You should change that too!
+
+## Q: If TIPICFG upgrade fails, what should I do? 
+
+A: SSH into the PI from a PC (use Putty, or an SSH client you are familiar with). Login as the user 'tipi'. Then execute the following:
+
+```
+cd /home/tipi/tipi/setup
+sudo ./upgrade --upgrade
+```
+
+It will prompt again for the tipi user password.  Watch what happens, if it errors, feel free to PM me on atariage.com, I am Jedimatt42. 
+
+
 
