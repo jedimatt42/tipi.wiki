@@ -20,11 +20,17 @@ Generally, just manage this from TIPI.TIPICFG (CALL TIPI w/no args)
 ## Floppy PATH aliasing
 
 DSK1_DIR, DSK2_DIR, DSK3_DIR may be set to a path in TI syntax ('.' separaters not '/') underneath the TIPI. base folder to allow
-some compatibility with programs that require Level 3 and some Level 2 floppy IO. To disable this aliasing clear the value.
+some compatibility with programs that require Level 3 and some Level 2 IO. To disable this aliasing clear the value.
 
 When the value is set, the volume name for the aliased disk will be reported as the name of the directory it is mapped to. 
 
 Directories may be nested. 
 
-The mapping should end in a '.' 
+The mapping should not end in a '.' 
+
+Examples:
+
+* DSK1_DIR=TIARTIST.INSCEBOT
+
+
 
