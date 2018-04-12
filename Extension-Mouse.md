@@ -5,7 +5,7 @@ The response message will be a 3 byte message, containing the x delta, y delta, 
 
 ## Compatible Software
 
-* TI Artist Plus - [http://ti994a.cwfk.net/Downloads.html] - A mouse driver for TI Artist Plus, binary and readme to describe installation. 
+* TI Artist Plus - [downloads](http://ti994a.cwfk.net/Downloads.html) - A mouse driver for TI Artist Plus, binary and readme to describe installation. 
 
 ## Example software
 
