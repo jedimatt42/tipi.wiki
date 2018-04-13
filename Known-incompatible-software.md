@@ -6,13 +6,12 @@ They may be other compatibility issues besides sector IO. And we should catalog 
 
 ## Known Issues:
 
-### No Sector IO
+| Title | Usable | Issue, Notes or Workaround |
+| INFOCOM games on whtech | Yes | workaround, run EA5 PROGRAM directly, skipping the XB LOAD program. |
+| PLATO | No | requires disk image support |
+| TI-Forth | No | requires disk image support |
+| Myarc Disk Manager 5 | No | Only designed for Myarc disk controller anyway... |
+| Disk Manager II | No | Only designed for TI Disk Memory System anyway. ( TI Floppy Disk Controller ) |
+| fb-Forth | Yes | TI-Forth block routines require disk image support. CAT routine requires sector io of FIAD |
+| TI Artist Plus | Yes | 'Index' or directory cataloging uses Sector IO. Working with files by name works fine. |
 
-* INFOCOM games on whtech : workaround, run EA5 PROGRAM directly, skipping the XB LOAD program.
-* PLATO : requires disk image support
-* TI-Forth : requires disk image support
-* fb-Forth : TI-Forth block routines require disk image support. CAT routine requires sector io of FIAD
-* Myarc Disk Manager 5 : Only designed for Myarc disk controller anyway...
-* Disk Manager II : Only designed for TI Disk Memory System anyway. ( TI Floppy Disk Controller )
-
-### Other? 

@@ -23,3 +23,11 @@ through level 3 IO.
 *bugs* we know that some EA5 programs do not work correct due to starting from
 the environment set up by TI BASIC.
 
+examples:
+
+* CALL TIPI - loads "TIPI.TIPICFG"
+* CALL TIPI("TIPI.GAMES.ATARI.PACMAN") - loads PACMAN from your ATARI directory.
+* CALL TIPI("PI.http://www.cwfk.net/4afiles/AMBULANCE") - loads a TIFILES file off a web-server.
+* CALL TIPI("URI3.AMBULANCE") - loads a TIFILES file using a web-server alias.
+* CALL TIPI("DSK1.DEADLINE") - loads DEADLINE from a disk mapping.
+

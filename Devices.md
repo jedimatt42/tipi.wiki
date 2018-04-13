@@ -10,11 +10,15 @@
 * DSK4. - Alias for "TIPI." compatible with DM2K level 2 IO access
 * DSK.  - Volume name search device
 
+Manage DSK1-3 mappings in PI.CONFIG or with TIPICFG program.
+
 ## Web device names:
 
 * URI1. - Can be mapped to a URL prefix, as alias for PI.HTTP
 * URI2. - " " 
 * URI3. - " "
+
+Manage these mappings in PI.CONFIG or with TIPICFG program.
 
 ## Other Devices:
 
@@ -22,12 +26,12 @@
 
 This device supports an extensible set of special file handlers. Currently we have the following:
 
-* PI.CLOCK
-* PI.TCP
-* PI.HTTP / PI.http
-* PI.CONFIG
-* PI.STATUS
-* PI.VARS
-* PI.SHUTDOWN
-* PI.REBOOT
-* PI.UPGRADE
+* PI.CLOCK - fetches a timestamp whenever a record is read
+* PI.TCP - read/write access to sockets
+* PI.HTTP / PI.http - read access to web hosted files
+* PI.CONFIG - read/write access to TIPI's configuration map
+* PI.STATUS - read access to TIPI status values
+* PI.VARS - read/write distributed variables hosted by myti99.com
+* PI.SHUTDOWN - write a record, shutdown your PI
+* PI.REBOOT - write a record, reboot your PI
+* PI.UPGRADE - write a record, triggers update of TIPI PI software.
