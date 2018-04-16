@@ -51,7 +51,7 @@ For the PEB model, the default CRU base will be >1000.
 TIPI uses 4 CRU bits for the following purposes:
 
 | CRU No | Function     |
-|--------|--------------|
+| ------ | ------------ |
 | 0      | DSR Select   |
 | 1      | RPi Reset    |
 | 2      | DSR Bank A13 |
@@ -61,10 +61,31 @@ CRU wire number 0 by TI standards is used to page in the DSR ROM for the periphe
 For convenience, we will use this to map the IO ports to the Raspberry PI into 
 the TI memory map as well. 
 
+### RPi reset signal
+
+RPi reset - CRU bit offset 1 - when held high briefly, and then released low, will cause the
+primary DSR handing service on the PI to be killed by another tipiwatchdog.service. The
+operating system then restarts the tipi.service. This happens every time you return to the
+TI title screen through the execution of the TIPI powerup routine. In this way, unclosed
+files, sockets, and whatever other resources left allocated are automatically freed.
+
+There is a potentially negative consequence. If you reset the TI without closing a file that
+you have opened and written to, then the file will not be saved.
+
+### DSR Bank Switching
+
+TIPI's current DSR ROM is well within the 8k (minus 8bytes) size limit of the TI memory map.
+However 32K eproms are used. So CRU bits at offset 2 and 3 control the state of the upper 
+address lines. 
+
+Currently the DSR build script builds 2 8K ROM images. 1 has DSK0-4 and DSK devices, and the
+other has a WDS1 device. The Level 2 IO routine have appropriate names as well. This is
+controlled by CRU bit offset 3. 
+
 ## Memory Map:
 
 | Address       | Function |
-|---------------|----------|
+| ------------- | -------- |
 | >4000 - >5FF7 | DSR ROM  |
 | >5FF9         | RC       |
 | >5FFB         | RD       |

@@ -7,6 +7,7 @@ They may be other compatibility issues besides sector IO. And we should catalog 
 ## Known Issues:
 
 | Title | Usable | Issue, Notes or Workaround |
+| --- | --- | --- |
 | INFOCOM games on whtech | Yes | workaround, run EA5 PROGRAM directly, skipping the XB LOAD program. |
 | PLATO | No | requires disk image support |
 | TI-Forth | No | requires disk image support |
