@@ -32,5 +32,28 @@ Examples:
 
 * DSK1_DIR=TIARTIST.INSCEBOT
 
+## Example working in BASIC
 
+PI.CONFIG can be read or written to as a DISPLAY VARIABLE 80 file. Internally it is a map, not a file, so when you write a key=value pair it will overwrite whatever value was there before, instead of adding a new line to a file.
 
+Updates are distributed to the TIPI services when the file is closed.
+
+To set a config variable in BASIC:
+
+```
+10 OPEN #1:"PI.CONFIG", DISPLAY, VARIABLE 80, OUTPUT
+20 PRINT #1:"URI1=http://www.cwfk.net/4afiles"
+30 CLOSE #1
+```
+
+To read you cannot just read a single entry, you have to iterate across all the entries, at least until you find what you want. 
+Here is an example that prints the configuration:
+
+```
+10 OPEN #1:"PI.CONFIG", DISPLAY, VARIABLE 80, INPUT
+20 INPUT #1:A$
+30 PRINT A$
+40 GOTO 20
+```
+
+TODO: Show proper eof detection instead of running until error. Show finding a named record by parsing the string.
