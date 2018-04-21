@@ -69,5 +69,6 @@ The menu options at the bottom perform the following functions:
 
 Note: Halt and Reboot can also be performed from the TIPI Webui running on port 9900: http://tipi:9900
 
+It takes a little bit of time for halt to shutdown all processes, flush all disk buffers, and be in a safe state. Some Raspberry PI's have an sd-card activity light... Wait for that to have stopped flashing for a healthy 10 seconds before yanking the power.
 
 
