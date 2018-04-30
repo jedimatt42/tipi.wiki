@@ -31,12 +31,9 @@ The pin functions are as followings:
 
 The Raspberry PI has a GPIO header array that must be connected to the TIPI port.
 
-The Raspberry PI connector looks like:
+The Raspberry PI connector in pin order is 40 pins, we only use the last 10. Pin 40 is closest to the USB ports. 
 
 ```
- 1  2
- 3  4
- ...
  31 32
  33 34
  35 36
