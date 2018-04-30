@@ -49,7 +49,7 @@ We connect to pins 31 through 40.
 TIPI Connection to PI looks like:
 
 | TIPI | PI |   | PI | TIPI |
-+ ---- + -- + - + -- + ---- +
+| ---- | -- | - | -- | ---- |
 |   1  | 31 |   | 32 | 2    |
 |   3  | 33 |   | 34 | 4    |
 |   5  | 35 |   | 36 | 6    |
