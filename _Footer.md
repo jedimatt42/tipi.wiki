@@ -1,1 +1,1 @@
-[TIPI project page](http://ti994a.cwfk.net/TIPI.html)
+[TIPI - It works until it crashes...](http://ti994a.cwfk.net/TIPI.html)
