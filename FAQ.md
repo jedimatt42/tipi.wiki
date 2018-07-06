@@ -32,7 +32,7 @@ A: No. See the [Compatibility] page for known problems.
 
 ## Q: How do I upgrade the software?
 
-A: Normally, if there is an update it shows up in TIPICFG 
+A: Normally, if there is an update it shows up in TIPICFG , then you press 'U', and wait until TIPICFG indicates the upgrade is complete. 
 
 ## Q: Is TIPI's CLOCK compatible with X?
 
@@ -75,7 +75,7 @@ cd /home/tipi/tipi/setup
 sudo ./upgrade --upgrade
 ```
 
-It will prompt again for the tipi user password.  Watch what happens, if it errors, feel free to PM me on atariage.com, I am Jedimatt42. 
+It will prompt again for the tipi user password.  Watch what happens, if it errors, feel free to PM me on atariage.com, I am Jedimatt42. Preferrably, have a copy of the information from the failing screen.
 
 
 
