@@ -1,5 +1,9 @@
 # TIPI FAQ
 
+## Q: What PI models should I use?
+
+A: Raspberry PI 3, PI 3+ and PI Zero W are the only supported models.
+
 ## Q: What is the config tool and how do I run it? 
 
 A: TIPICFG, located at TIPI.TIPICFG on your TIPI. drive. Run it from TI BASIC with:
