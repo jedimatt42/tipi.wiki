@@ -15,27 +15,37 @@ addressing. They are effectively 4096 single bit ports.
 TIPI supports CRU address base >1000 thru >1F00. The second nibble of the 
 cru address base can be set by setting the CRUBASE jumper block:
 
-| J1 | J2 | J3 | J4 | CRUBASE | TYPICAL |
-|----|----|----|----|---------|---------|
-| 0  | 0  | 0  | 0  | >1000   |         |
-| 0  | 0  | 0  | 1  | >1100   | TIFDC   |
-| 0  | 0  | 1  | 0  | >1200   |         |
-| 0  | 0  | 1  | 1  | >1300   | RS232-1 |
-| 0  | 1  | 0  | 0  | >1400   |         |
-| 0  | 1  | 0  | 1  | >1500   | RS232-2 |
-| 0  | 1  | 1  | 0  | >1600   |         |
-| 0  | 1  | 1  | 1  | >1700   |         |
-| 1  | 0  | 0  | 0  | >1800   |         |
-| 1  | 0  | 0  | 1  | >1900   |         |
-| 1  | 0  | 1  | 0  | >1A00   |         |
-| 1  | 0  | 1  | 1  | >1B00   |         |
-| 1  | 1  | 0  | 0  | >1C00   |         |
-| 1  | 1  | 0  | 1  | >1D00   |         |
-| 1  | 1  | 1  | 0  | >1E00   |         |
-| 1  | 1  | 1  | 1  | >1F00   |         |
+| J1 | J2 | J3 | J4 | CRUBASE | TYPICAL                |
+|----|----|----|----|---------|------------------------|
+| 0  | 0  | 0  | 0  | >1000   |                        |
+| 0  | 0  | 0  | 1  | >1100   | TI, Corcomp, Myarc FDC |
+| 0  | 0  | 1  | 0  | >1200   |                        |
+| 0  | 0  | 1  | 1  | >1300   | RS232-1/2              |
+| 0  | 1  | 0  | 0  | >1400   |                        |
+| 0  | 1  | 0  | 1  | >1500   | RS232-3/4              |
+| 0  | 1  | 1  | 0  | >1600   |                        |
+| 0  | 1  | 1  | 1  | >1700   | hexbus                 |
+| 1  | 0  | 0  | 0  | >1800   |                        |
+| 1  | 0  | 0  | 1  | >1900   |                        |
+| 1  | 0  | 1  | 0  | >1A00   |                        |
+| 1  | 0  | 1  | 1  | >1B00   |                        |
+| 1  | 1  | 0  | 0  | >1C00   |                        |
+| 1  | 1  | 0  | 1  | >1D00   | Triple Tech Clock      |
+| 1  | 1  | 1  | 0  | >1E00   | SAMS                   |
+| 1  | 1  | 1  | 1  | >1F00   | PCode                  |
 
-TIPI will use >1100 by default for sideport models. The TI DSRLNK routine for 
-calling device drivers searches for supporting routines by iterating through the 
+The following cards have user set CRUBASE:
+
+* Horizon Ramdisk
+* IDE
+* Mechatronics Gram Karte
+* P-Gram
+
+TIPI will use >1100 by default for sideport models to replace the missing function of a TI Floppy Disk controller. 
+
+TIPI-PEB models will function best and ship, set to >1000 to allow handling DSK1-3 and DSK device calls before a floppy disk controller.
+
+The TI DSRLNK routine for calling device drivers searches for supporting routines by iterating through the 
 CRUBASE values and searching the linked list headers in each device's DSR ROM. 
 When a matching routine is found, that routine may 'pass' on handling the request. 
 If it does not handle the request and does not alter R11 when returning, then the 
