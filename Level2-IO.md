@@ -3,7 +3,7 @@
 
 TIPI generally uses the same level 2 subroutine names as the TI floppy controller.
 
->12 - >1A
+0x12 through 0x1A
 
 TIPI does not support >10 (sector read/write) or >11 (format) as TIPI does not 
 require 'disk copying' or formatting.
@@ -20,7 +20,7 @@ Level 2 IO refers to files by the single digit unit number, and the 10 character
 filename. Long filenames will have to use the TIPI provided shortened form.
 
 | Device | Unit # |
-+--------+--------+
+| ------ | ------ |
 | TIPI   | 0      |
 | DSK0   | 0      |
 | DSK1   | 1      |
