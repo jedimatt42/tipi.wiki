@@ -9,19 +9,19 @@ A Peripheral Expansion Box board is available.
 
 ## Info Links
 
-[Source code][https://github.com/jedimatt42/tipi] - Jump in! Or just browse to understand.
+[Source code](https://github.com/jedimatt42/tipi) - Jump in! Or just browse to understand.
 
-[Personal Project page][http://ti994a.cwfk.net/TIPI.html] - For overview, and initial setup guidance.
+[Personal Project page](http://ti994a.cwfk.net/TIPI.html) - For overview, and initial setup guidance.
 
 Note: if the personal project page contradicts this wiki, this wiki should be considered authoritative.
 
-[Atariage Support Thread][https://atariage.com/forums/topic/277635-tipi-usage-and-support/]
+[Atariage Support Thread](https://atariage.com/forums/topic/277635-tipi-usage-and-support/)
 
-[Atariage Development Thread][https://atariage.com/forums/topic/265136-tipi-ti-994a-to-raspberry-pi-interface-development/]
+[Atariage Development Thread](https://atariage.com/forums/topic/265136-tipi-ti-994a-to-raspberry-pi-interface-development/)
 
 ## Where to buy
 
-Buy assembled at [ArcadeShopper][https://www.arcadeshopper.com/wp/]
+Buy assembled at [ArcadeShopper](https://www.arcadeshopper.com/wp/)
 
 ## To build it yourself
 
