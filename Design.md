@@ -130,7 +130,7 @@ If CRU bits 2 and 3 are not-set, then the DSR provides DSK1-4 aliases for level 
 IO, and level 2 IO routines in the >1x range.
 
 If CRU bits 2 is set, and 3 is not-set, then the DSR provides WSD1 alias for level 3
-IO, and level 2 IO routines in the >4x range.
+IO, and level 2 IO routines in the >4x range. (note: this mode is for debugging issues and may go away in the future)
 
 ### Level 3
 
@@ -142,6 +142,7 @@ opcodes: OPEN, CLOSE, READ, WRITE, LOAD, SAVE, STATUS are supported.
 The following 'level 3' File System Management device names are supported:
 
 * TIPI
+* DSK0
 * DSK1
 * DSK2
 * DSK3
@@ -152,9 +153,9 @@ The following 'level 3' File System Management device names are supported:
 TIPI refers to the base directory on your Raspberry PI for storing TI-FILES. 
 All storage is underneath TIPI from the host operating system point of view.
 
-DSK1-3 can be mapped. These are soft links that are managed by the host os, by the
-special file PI.DSKMAP or the web interface. If the soft link does not exist then
-the DSR will pass control to the next peripherl.
+DSK1-3 can be mapped.  If the mapping does not exist then the DSR will pass control 
+to the next peripheral. The mapping is maintained in the PI.CONFIG special file, 
+so that it can be set by software on the 4A.
 
 DSK.xxxxxxx. will search the directories immediatly under TIPI as though they are
 the TIFDC disk volume names. If no matching directory is found, then the DSR will 
@@ -173,7 +174,7 @@ tool that performs file copy, we'll need to implement simulated direct sector IO
 and direct block IO to the file.  Level 2 IO benefits from the same feature that
 allows the routine to decide to 'pass' on handling it, and cascade to other 
 peripherals. Since we are mapping DSK1-3, we'll use the same level 2 routine names
-that the TIFDC uses. 
+that the TIFDC uses. Use these for "TIPI.", "DSK0." and "DSK4." as well.
 
 This pattern was extended by to include directory support.
 
@@ -189,6 +190,7 @@ The following standard TIFDC routines are implemented:
 
 | Subroutine | Function         |
 |------------|------------------|
+| >12        | Protect          |
 | >13        | File Rename      |
 | >14        | Direct Input     |
 | >15        | Direct Output    |
@@ -199,5 +201,5 @@ The following standard TIFDC routines are implemented:
 | >1A        | Rename Dir       |
 
 Alternatively if CRU bit 3 is set, the implemented routines have >30 added to their single character names to match
-those used by Myarc HFDC harddrives.
+those used by Myarc HFDC harddrives. (experimental or to resolve conflicts... not well tested)
 

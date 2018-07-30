@@ -1,58 +1,30 @@
-# Welcome to the TIPI wiki!
 
-Sideport TIPI Rev2 PCBoard design is complete. 
+# TIPI Wiki
 
-Work is in progress on a PEB design. 
+Use Raspberry PI as storage for TI-99/4A. 
 
-## Why TIPI? 
+A sideport model is available requiring a Jedimatt42 style 32k adapter, or something with equivalent header connector.
 
-I wanted a FIAD based storage system for my TI that didn't require my PC to be on. I love HDX, but it requires
-an RS232 card. I could have just built a compatible RS232 card, but the NanoPeb's are back in production, so
-no need.
+A Peripheral Expansion Box board is available.
 
-I also wanted to prototype it against my 32k sideport expansion card, because smaller is cheaper, and easier. 
+## Info Links
 
-My friend ElectricLab, wanted a network interface for his TI. He showed me some basics electronics techniques
-that are at the core of TIPI, and then I ran with it and developed an abstraction that allows us to provide
-highly extensible Level 3 IO services via special files, and highly extensible low level messaging services
-special to TIPI for things like TCP socket support on the 4A!
+Source code: [https://github.com/jedimatt42/tipi] - Jump in! Or just browse to understand.
 
-Bringing up some history: Why 32k sideport? Cheap and sufficient. Plain and simple. A base for all the users
-trapped between choosing an NanoPeb ( which wasn't in production at the time ), a full peb, or shipping their
-4A off to have 32k internal mods performed. And I was learning. That was my first electronics project that
-interacted with a digital data and address bus. 
+Personal Project page: [http://ti994a.cwfk.net/TIPI.html] - For overview, and initial setup guidance.
 
-My goal with TIPI is PEB card form factor. The firmware is all designed to work along side traditional 4A
-expansion cards. I built the sideport TIPI as a stepping stone to learn how to build the PEB card TIPI.
+Note: if the personal project page contradicts this wiki, this wiki should be considered authoritative.
 
-And, I wanted an open-source platform for people to build upon. 
+Atariage Support Thread: [https://atariage.com/forums/topic/277635-tipi-usage-and-support/]
 
-## TIPI is not a Floppy disk drive emulator
+Atariage Development Thread: [https://atariage.com/forums/topic/265136-tipi-ti-994a-to-raspberry-pi-interface-development/]
 
-I didn't build TIPI for replication of previous existing hardware. The only reason it even has devices named
-"DSK1." and others are for legacy software that is too hard to update to use "TIPI."
+## Where to buy
 
-While TIPI allows compatibility for level 3 and most level 2 IO when a legacy floppy drive device name is mapped to 
-a directory, it does not emulate the floppy controller. There may always be incompatible software. Emulating the 
-floppy controller has never been the goal. There is no disk image. There is no volume size restriction.
+Buy assembled at ArcadeShopper [https://www.arcadeshopper.com/wp/]
 
-As people experiment with writing directly to the TIFDC controller chip, bipassing DSR interfaces, even more 
-incompatible software is being created. I don't care. TIPI isn't for them. 
+## To build it yourself
 
-TIPI does not have the space limitation of a 90k floppy disk where sector level IO buys you a few extra sectors
-to store data in. Other than that, there is no advantage known today to emulation of the TIFDC. TIPI implements
-all the features necessary to have fun implementing new software without worrying about saving a few sectors.
+Requires a Xilinx CPLD programming cable, eprom programmer, a place to prinnt pcboards, and sourcing parts. The design files are in github under the hardware folder for the project. They are in KiCad format. You should install KiCad, so you can produce gerbers, and review the schematic and pcboard layout as well as the parts mapping for the BOM. I source most parts from DigiKey, Jameco, and ebay.
 
-## TIPI is more than a storage device
-
-TIPI allows creation of file-system facades for Raspberry PI services, as well as low level messaging interfaces
-to them. We have used this to allow loading basic programs directly from a URL, implementing a TELNET client, a
-framework for network games service, access to mice, native os file access, and the future will hold more.
-
-Extension requires no changes to the DSR ROM, no changes to the TIPI hardware. You have a playground on the 
-Raspberry PI for adding services the 4A can access! Your imagination is the limit, along with your software 
-engineering skills.
-
-Jedimatt42 of atariage.com
--M@
 
