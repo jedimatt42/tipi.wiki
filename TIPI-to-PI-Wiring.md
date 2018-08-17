@@ -56,7 +56,7 @@ TIPI Connection to PI looks like:
 Use the first 5 pin cable to connect the blue wires.
 Use the second 5 pin cable to connect the purple wires.
 
-[[https://github.com/jeditmatt42/tipi/wiki/blob/master/wiring.png|alt=diagram]]
+[[https://raw.githubusercontent.com/wiki/jedimatt42/tipi/wiring.png|alt=diagram]]
 
 
 
