@@ -53,8 +53,8 @@ TIPI Connection to PI looks like:
 |   7  | 37 |   | 38 | 8    |
 |   9  | 39 |   | 40 | 10   |
 
-Use the first 5 pin cable to connect the blue wires.
-Use the second 5 pin cable to connect the purple wires.
+1. Use the first 5 pin cable to connect the blue wires.
+2. Use the second 5 pin cable to connect the purple wires.
 
 [[https://raw.githubusercontent.com/wiki/jedimatt42/tipi/wiring.png|alt=diagram]]
 
