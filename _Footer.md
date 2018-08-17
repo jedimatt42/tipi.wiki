@@ -1,1 +1,1 @@
-[TIPI - It works until it crashes...](http://ti994a.cwfk.net/TIPI.html)
+[TIPI - Community Support Forum](https://atariage.com/forums/topic/277635-tipi-usage-and-support/page-1)
