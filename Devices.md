@@ -36,4 +36,4 @@ This device supports an extensible set of special file handlers. Currently we ha
 * PI.REBOOT - write a record, reboot your PI
 * PI.UPGRADE - write a record, triggers update of TIPI PI software.
 
-[Home]
+[Home](Home)
