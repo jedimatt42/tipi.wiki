@@ -17,7 +17,7 @@ cru address base can be set by setting the CRUBASE jumper block:
 
 | 8  | 4  | 2  | 1  | CRUBASE | TYPICAL                |
 |----|----|----|----|---------|------------------------|
-| 0  | 0  | 0  | 0  | >1000   |                        |
+| 0  | 0  | 0  | 0  | >1000   |                        | Hard & RAM drives |
 | 0  | 0  | 0  | 1  | >1100   | TI, Corcomp, Myarc FDC |
 | 0  | 0  | 1  | 0  | >1200   |                        |
 | 0  | 0  | 1  | 1  | >1300   | RS232-1/2              |
