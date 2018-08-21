@@ -15,7 +15,7 @@ addressing. They are effectively 4096 single bit ports.
 TIPI supports CRU address base >1000 thru >1F00. The second nibble of the 
 cru address base can be set by setting the CRUBASE jumper block:
 
-| J1 | J2 | J3 | J4 | CRUBASE | TYPICAL                |
+| 8  | 4  | 2  | 1  | CRUBASE | TYPICAL                |
 |----|----|----|----|---------|------------------------|
 | 0  | 0  | 0  | 0  | >1000   |                        |
 | 0  | 0  | 0  | 1  | >1100   | TI, Corcomp, Myarc FDC |
