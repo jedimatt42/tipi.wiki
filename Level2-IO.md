@@ -31,4 +31,15 @@ filename. Long filenames will have to use the TIPI provided shortened form.
 Note, TIPI, DSK0, and DSK4 all point to the same part of the TIPI filesystem, 
 although current directory path settings are maintained for each unit number.
 
+## Supported routines
 
+* \>12 - set file protection state
+* \>13 - file rename
+* \>14 - direct block input
+* \>15 - direct block output
+* \>16 - If crubase is >1100 (same as floppy controller) then manipulate the VDP stack
+        floppy controller buffers.
+* \>17 - set directory path
+* \>18 - create directory
+* \>19 - delete directory
+* \>1A - rename directory

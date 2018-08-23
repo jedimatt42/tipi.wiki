@@ -8,7 +8,7 @@ We provide an SD-Card image that can be flashed to your own sd-card, with all of
 * PI 3 B
 * PI 3 B Plus
 
-The INSTALL.md file in the source repository contains a guide for creating an sd-card image from scratch.
+The INSTALL.md file in the source repository contains a guide for creating an sd-card image from scratch. NO NEED TO GO THERE.
 
 ### Design
 
