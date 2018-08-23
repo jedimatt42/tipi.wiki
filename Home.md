@@ -11,9 +11,9 @@ A Peripheral Expansion Box board is available, called TipiPEB.
 
 # Getting Started (Start Here!!!)
 
-[TipiPEB Installation](tipipeb-installation.md)
+[TipiPEB Installation](tipipeb-installation)
 
-[TIPI Sideport Installation](tipi-installation.md)
+[TIPI Sideport Installation](tipi-installation)
 
 ## Info Links
 
