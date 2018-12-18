@@ -1,5 +1,16 @@
 # TIPI Sideport Installation
 
+## TIPI prerequisites:
+
+* 32k sideport with stacking header expansion such as my memory card.
+* Powersupply for sideport 32k card.
+* 32k sideport set to use 'ext' instead of 'ti' power.
+* Suitable separate powersuppply for your Raspberry PI.
+* Your own Raspberry PI (3/3+ or Zero W)
+* SD-card with my SD-Card image flashed ( instructions further down )
+
+A pair of cables are included to connect the PI to the TIPI board.
+
 ## Determine CRUBASE
 
 The sideport version of TIPI ships (if built by Jedimatt42) with the
@@ -31,6 +42,8 @@ I would recommend using [Etcher](https://etcher.io/) to flash
 the image. It is supported for Linux, Windows and OS X.
 
 ## Connect the PI
+
+**Warning: connecting the cables wrong can result in destroying the CPLD on the TIPI board.**
 
 Attach the included cables between the PI and TIPI board. 
 

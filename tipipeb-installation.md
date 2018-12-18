@@ -1,5 +1,15 @@
 # TipiPEB Installation
 
+## TipiPEB prerequisites:
+
+* 32k memory expansion.
+* Peripheral Expansion Box.
+* Suitable separate powersuppply for your Raspberry PI.
+* Your own Raspberry PI (3/3+ or Zero W)
+* SD-card with my SD-Card image flashed ( instructions further down )
+
+A pair of cables are included to connect the PI to the TIPI board.
+
 ## Determine CRUBASE
 
 The PEB version of TIPI ships (if built by Jedimatt42) with the
@@ -49,6 +59,8 @@ into the ground plane on the TipiPEB board.
 **Note: It is easer to insert the micro-sd card in the PI before mounting.**
 
 ## Connect the PI
+
+**Warning: connecting the cables wrong can result in destroying the CPLD on the TIPI board.**
 
 Attach the included cables between the PI and TIPI board. 
 

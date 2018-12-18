@@ -54,6 +54,9 @@ TIPI Connection to PI looks like:
 |   9  | 39 |   | 40 | 10   |
 
 
+**Warning: connecting the cables wrong can result in destroying the CPLD on the TIPI board.**
+
+
 ![pi-wiring](images/wiring.png)
 
 
