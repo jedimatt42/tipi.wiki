@@ -2,9 +2,10 @@
 
 TIPI is designed to work with the following model of Raspberry PI:
 
-* PI 3
-* PI 3+
+* PI 3 B
+* PI 3 B+
 * PI Zero W
+* PI 3 A
 
 No other models of PI are supported. I can't test all models of PI past and future. It is known that network setup is more difficult when you don't respect the above list. 
 
