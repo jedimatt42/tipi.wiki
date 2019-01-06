@@ -10,7 +10,7 @@ TI-99/4A in a consistent and enabling manner.
 * '.' is device and directory separator, and is mapped to '/' on the host filesystem.
 * Long file names are supported.
 * Device, directory, and file names are case-sensitive.
-* '/' and '\' are mapped to '.' on the host file system.
+* '/' and '\\' are mapped to '.' on the host file system.
 
 The name of the TIFILES file on the host filesystem is used by TIPI. Any embedded hostname is ignored. This allows renaming files from your adjacent PC without repercussions or special tools.
 
