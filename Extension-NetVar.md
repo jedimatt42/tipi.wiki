@@ -11,10 +11,10 @@ So messages beginning with byte 0x21 will be processes as Variable storage reque
 All request messages should be in the form of: 
 
 ```
-namespace 0x1e net-context 0x1e operation 0x1e queue-flag 0x1e [results_var] [ 0x1e key [ 0x1e value ] ]{1:6}
+0x21 namespace 0x1e net-context 0x1e operation 0x1e queue-flag 0x1e [results_var] [ 0x1e key [ 0x1e value ] ]{1:6}
 ```
 
-That is a sequence of values seperated by the byte: 0x1e. Where results_var may be blank, and upto 6 key or key value pairs may be specified.
+That is the 0x21, and a sequence of values seperated by the byte: 0x1e. Where results_var may be blank, and upto 6 key or key value pairs may be specified.
 
 * namespace: Think of it as the name of the cookie-jar to store the variables in. This is appended to a unix filename.
 * net-context: ??? I think this is a namespace for network variables on myti99.com. That is not open source, so I don't know. Only applies for operations 'U' and 'T' I think.
