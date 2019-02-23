@@ -23,6 +23,7 @@ Details:
 * [PI.CLOCK](/jedimatt42/tipi/wiki/PI.CLOCK)
 * [PI.CONFIG](/jedimatt42/tipi/wiki/PI.CONFIG)
 * [PI.HTTP](/jedimatt42/tipi/wiki/PI.HTTP)
+* [PI.SHUTDOWN](/jedimatt42/tipi/wiki/PI.SHUTDOWN)
 * [PI.STATUS](/jedimatt42/tipi/wiki/PI.STATUS)
 * [PI.VARS](/jedimatt42/tipi/wiki/PI.VARS)
 * [RawExtensions](/jedimatt42/tipi/wiki/RawExtensions)
