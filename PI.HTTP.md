@@ -2,7 +2,7 @@
 
 TIPI supports accessing files by URL for read.
 
-Files are specified with the prefix "PI.HTTP" or "PI.http". 
+Files are specified with the prefix "PI.HTTP" or "PI.http", "PI.HTTPS" or "PI.https"
 
 For example:
 
