@@ -2,13 +2,15 @@
 
 TIPI serves files that are in TIFILES format, with a few exceptions.
 
-It does not understand V9T9 FIAD files, track dump DSK or sector dump DSKs. You have to 
-extract from your DSKs yourself before uploading to TIPI.
-
 The WebUI will convert uploaded files that are in V9T9 FIAD format to TIFILES format. But if 
 you use the Samba share ( windows network shared folder ) then the files are not converted. 
 You can still go into the tipi web-ui, and select the files that don't have a TI logo, and 
 convert them with the actions menu.
+
+The WebUI and TIPI file share will also extract sector dump or track dump disk images automatically
+upon upload. In this case it will create a directory using the volume name of the disk image, make
+that name unique by adding a number if necessary, and extracting all the files on the disk image as
+TIFILES files inside the new directory.
 
 External tools can be used as well. 
 
