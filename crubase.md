@@ -1,7 +1,20 @@
 # CRUBASE
 
 TIPI supports CRU address base >1000 thru >1F00. The second nibble of the 
-cru address base can be set by setting the CRUBASE jumper block:
+cru address base can be set by setting the CRUBASE jumper block.
+
+The jumper block is a 4 bit nibble with most significant bit on the top:
+
+```
+>1x00
+  8 [..]
+  4 [..]
+  2 [..]
+  1 [..]
+```
+
+The pins on the left are all a pull down to ground.
+
 
 | 8  | 4  | 2  | 1  | CRUBASE | TYPICAL                |
 |----|----|----|----|---------|------------------------|
