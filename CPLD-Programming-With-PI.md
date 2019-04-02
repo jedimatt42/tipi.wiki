@@ -43,6 +43,12 @@ Connect the TIPI JTAG connector to the Raspberry PI as follows:
 |  5       |   TMS   |  7       |
 |  9       |   TDI   |  15      |
 
+## Power
+
+Plug your TIPI board back into the PEB, and turn it on.
+Let your computer boot, and become idle, like sitting at an MDOS prompt
+or the TI title screen.
+
 ## Download .jed file
 
 ```
@@ -99,4 +105,10 @@ Programming  time 14004.0 ms
 Verify Sector 107
 Success! Verify time 1293.9 ms
 ```
+
+## Cleanup
+
+You should be able to test now. Once you are satisfied, power down the PEB,
+remove the TIPI board, remove the JTAG wires, and then put things back the
+way you had before this process.
 
