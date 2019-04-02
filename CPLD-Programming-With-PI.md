@@ -34,7 +34,7 @@ The JTAG programming port on the TIPI board has the following pinout:
 Connect the TIPI JTAG connector to the Raspberry PI as follows:
 
 | JTAG pin | purpose | RPi GPIO |
-+ -------- + ------- + -------- |
+| -------- | ------- | -------- |
 |  1       |   TCK   |  11      |
 |  2       |   GND   |  9       |
 |  3       |   TDO   |  13      |
