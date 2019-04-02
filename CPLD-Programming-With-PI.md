@@ -1,0 +1,100 @@
+# Programming the CPLD with the Raspberry PI
+
+It is possible to program the CPLD if updates are released via the 
+Raspberry PI. You will however require 5 jumper cables with single
+female to female connectors.
+
+## Installing xc3sprog
+
+There is a software package to progam the .jed file from the Raspberry PI GPIO pins.  
+
+[xc3sprog](https://github.com/matrix-io/xc3sprog)
+
+To install, on your Raspberry PI, as user 'tipi'
+
+```
+# Add repo and key
+curl https://apt.matrix.one/doc/apt-key.gpg | sudo apt-key add -
+echo "deb https://apt.matrix.one/raspbian $(lsb_release -sc) main" | sudo tee /etc/apt/sources.list.d/matrixlabs.list
+sudo apt-get update
+
+# install package
+sudo apt install matrixio-xc3sprog
+```
+
+## Wiring
+
+The JTAG programming port on the TIPI board has the following pinout:
+
+```
+2 4 6 8 10
+1 3 5 7 9
+```
+
+Connect the TIPI JTAG connector to the Raspberry PI as follows:
+
+| JTAG pin | purpose | RPi GPIO |
++ -------- + ------- + -------- |
+|  1       |   TCK   |  11      |
+|  2       |   GND   |  9       |
+|  3       |   TDO   |  13      |
+|  5       |   TMS   |  7       |
+|  9       |   TDI   |  15      |
+
+## Download .jed file
+
+```
+wget https://www.jedimatt42.com/downloads/tipi_cpld.zip
+unzip tipi_cpld.zip
+```
+
+You should have a file named tipi_top.jed
+
+## Program the CPLD
+
+Test that the JTAG chain recognizes the CPLD
+
+```
+sudo xc3sprog -c sysfsgpio
+```
+
+You should see:
+
+```
+[sudo] password for tipi: 
+XC3SPROG (c) 2004-2011 xc3sprog project $Rev: 774 $ OS: Linux
+Free software: If you contribute nothing, expect nothing!
+Feedback on success/failure/enhancement requests:
+	http://sourceforge.net/mail/?group_id=170565 
+Check Sourceforge for updates:
+	http://sourceforge.net/projects/xc3sprog/develop
+
+JTAG loc.:   0  IDCODE: 0x59608093  Desc:                      XC95144XL Rev: E  IR length:  8
+```
+
+Program the CPLD
+
+```
+sudo xc3sprog -v -c sysfsgpio -p 0 tipi_top.jed:w
+```
+
+When it is complete you should see:
+
+```
+XC3SPROG (c) 2004-2011 xc3sprog project $Rev: 774 $ OS: Linux
+Free software: If you contribute nothing, expect nothing!
+Feedback on success/failure/enhancement requests:
+	http://sourceforge.net/mail/?group_id=170565 
+Check Sourceforge for updates:
+	http://sourceforge.net/projects/xc3sprog/develop
+
+Using built-in device list
+Using built-in cable list
+JTAG chainpos: 0 Device IDCODE = 0x59608093	Desc: XC95144XL
+Device is blank
+Programming Sector 107.                            
+Programming  time 14004.0 ms
+Verify Sector 107
+Success! Verify time 1293.9 ms
+```
+

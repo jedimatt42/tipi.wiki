@@ -34,3 +34,4 @@ Details:
 * [crubase](/jedimatt42/tipi/wiki/crubase)
 * [Design](/jedimatt42/tipi/wiki/Design)
 * [Sideport-BOM](/jedimatt42/tipi/wiki/Sideport-BOM)
+* [CPLD-Programming-With-PI](CPLD-Programming-With-PI)
