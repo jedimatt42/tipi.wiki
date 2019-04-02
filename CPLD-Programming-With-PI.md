@@ -6,7 +6,7 @@ female to female connectors.
 
 ## Installing xc3sprog
 
-There is a software package to progam the .jed file from the Raspberry PI GPIO pins.  
+There is a software package to program the .jed file from the Raspberry PI GPIO pins.  
 
 [xc3sprog](https://github.com/matrix-io/xc3sprog)
 
