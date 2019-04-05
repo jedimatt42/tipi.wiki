@@ -11,7 +11,7 @@ w,mm/dd/yy,HH:MM:SS
 For example, Wednesday January 2nd 2019 at 3:30pm (and 5 seconds):
 
 ```
-0,03/03/19,15:30:05
+0,01/02/19,15:30:05
 ```
 
 Reading from TI BASIC
