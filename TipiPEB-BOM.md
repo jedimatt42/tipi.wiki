@@ -21,5 +21,5 @@
 | C16,C17 | C_0805_HandSoldering | 2 | 22uf capacitor | DigiKey | https://www.digikey.com/product-detail/en/samsung-electro-mechanics/CL21A226MOCLRNC/1276-6780-1-ND/5961639 |
 | U8 | SOT-223 | 1 | LM1117-3.3 | DigiKey | https://www.digikey.com/product-detail/en/texas-instruments/LM1117MPX-3.3-NOPB/LM1117MPX-3.3-NOPBCT-ND/1010516 |
 | U9 | SOT-223 | 1 | 7805_TO220 | DigiKey | https://www.digikey.com/product-detail/en/texas-instruments/LM7805MP-NOPB/296-44517-1-ND/6110826
-|  | TIPI Sideport PCB | 1 | TIPI-Rev2 |  | https://github.com/jedimatt42/tipi/tree/master/hardware/tipi-kicad |
+|  | TIPI PEB PCB | 1 | TIPI-PEB |  | https://github.com/jedimatt42/tipi/tree/master/hardware/tipi-peb-kicad |
 | Cable | 1x5 Dupont connector cable | 2 |  | ebay gutlizqun | https://www.ebay.com/itm/10x-5P-5Pin-Dupont-Wire-Female-to-Female-Cable-Line-2-54mm-For-Arduino-30cm-1ft-/252877032089?hash=item3ae0a54a99 |
