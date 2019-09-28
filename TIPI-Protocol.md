@@ -9,7 +9,7 @@ The communication protocol is a multi-layer protocol. From highest to lowest we 
 ## Messaging
 
 In the TIPI Device Service Routine ROM there are 4 assembly functions for sending strings of bytes
-from CPU or VDP RAM to and from the Raspberry PI. These are in the source repository tipi-io.a99 and briefly described in 'Raw Extensions' 
+from CPU or VDP RAM to and from the Raspberry PI. These are in the source repository tipi-io.a99 and briefly described in [Raw Extensions](RawExtensions)
 
 * recvmsg - copy data from PI to TI CPU RAM
 * sendmsg - copy data from TI CPU RAM to PI
@@ -18,7 +18,7 @@ from CPU or VDP RAM to and from the Raspberry PI. These are in the source reposi
 
 The address of these are saved into a table in the ROM at a fixed location just after the ROM header. 
 
-On the Raspberry PI side, the counterparts are implemented in tipi/services/tipi/TipiMessage.py
+On the Raspberry PI side, the counterparts are implemented in [tipi/services/tipi/TipiMessage.py](https://github.com/jedimatt42/tipi/blob/master/services/tipi/TipiMessage.py)
 
 These routines hide the complexity of the asynchronous serial wire protocol. 
 
@@ -118,7 +118,7 @@ The pin functions are as followings:
 |        9 |        | GND                                |
 |       10 |        | R_DC latch select Data vs Control  |
 
-See TIPI-to-PI-Wiring for assignements to Raspberry PI
+See [TIPI-to-PI-Wiring](TIPI-to-PI-Wiring) for assignements to Raspberry PI
 
 Note: As described in the CRU documentation, the R_RESET signal will trigger a hard reset of the python services running in support of TIPI. This is different from the TSRSET used in communication.
 
@@ -149,4 +149,6 @@ Just like reading, first select a register ( the PI can only write to RD and RC 
 
 After that, R_DIN will contain the parity bit. It read, and checked for correctness against the calculated parity of the transmitted byte. If it is not a match, the register selection and byte transmittion are repeated until success. Errors are logged on the PI.
 
+### Implementation
 
+The Python GPIO access libraries are too slow for add-hoc pin usage. The implementation of the serial IO mechanism is in a native library for Python [tipiports.c](https://github.com/jedimatt42/tipi/blob/master/services/libtipi/tipiports.c)
