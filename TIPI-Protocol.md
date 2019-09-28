@@ -101,7 +101,7 @@ Data interchange occurs over a serial communication model at the Raspberry PI's 
 
 The CPLD and Raspberry PI are wired together with no intermediate curcuits or buffers. Each device implements internal pull-up resisters on their cooresponding input pins. 
 
-The wiring uses the following pin assignements on the TIPI's rear PI port:
+The wiring uses the following pin assignments on the TIPI's rear PI port:
 
 The pin functions are as followings:
 
@@ -118,13 +118,13 @@ The pin functions are as followings:
 |        9 |        | GND                                |
 |       10 |        | R_DC latch select Data vs Control  |
 
-See [TIPI-to-PI-Wiring](TIPI-to-PI-Wiring) for assignements to Raspberry PI
+See [TIPI-to-PI-Wiring](TIPI-to-PI-Wiring) for assignments to Raspberry PI
 
 Note: As described in the CRU documentation, the R_RESET signal will trigger a hard reset of the python services running in support of TIPI. This is different from the TSRSET used in communication.
 
 ### Select a register
 
-NOTE: All signal transitions are given a small delay on the PI before the next. This is a hot-active loop reading and writing to volatile memory. It is here to just delay the PI enough that it doesn't outpace the CPLD. 
+NOTE: All signal transitions are given a small delay on the PI before the next. This is a hot-active loop reading and writing to volatile memory. It is here to just delay the PI enough that it doesn't outpace the CPLD and that the signals can fully raise or lower on the transmission lines in time.
 
 Each register can be addressed by the Raspberry PI by setting R_RT and R_DC appropriately, and then raising first R_LE, then R_CLK. This latches the register selection. 
 
@@ -147,7 +147,7 @@ If the parity is wrong, the register selection and write byte sequence are repea
 
 Just like reading, first select a register ( the PI can only write to RD and RC ), then shift 8 bits out by setting R_DOUT to the bit value ( from MSB to LSB ) and then raising R_CLK, and lowering R_CLK. 
 
-After that, R_DIN will contain the parity bit. It read, and checked for correctness against the calculated parity of the transmitted byte. If it is not a match, the register selection and byte transmittion are repeated until success. Errors are logged on the PI.
+After that, R_DIN will contain the parity bit. It read, and checked for correctness against the calculated parity of the transmitted byte. If it is not a match, the register selection and byte transmission are repeated until success. Errors are logged on the PI.
 
 ### Implementation
 
