@@ -71,4 +71,6 @@ Note: Halt and Reboot can also be performed from the TIPI Webui running on port 
 
 It takes a little bit of time for halt to shutdown all processes, flush all disk buffers, and be in a safe state. Some Raspberry PI's have an sd-card activity light... Wait for that to have stopped flashing for a healthy 10 seconds before yanking the power.
 
+# Auto 
 
+Described in [Auto-mapping]

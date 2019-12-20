@@ -22,13 +22,15 @@ CALL TIPI("TIPI.GAMES.AMBULANCE")
 
 ## Q: What disk managers are compatible with TIPI?
 
-A: Disk Manager 2000 (DM2K) by Fred Kaal. For best results, use "DSK4." to reference the base directory of "TIPI." There are features in DM2k that work with "DSK4." but not "TIPI."
+A: Disk Manager 2000 (DM2K) by Fred Kaal partially works. For best results, use "DSK4." to reference the base directory of "TIPI." There are features in DM2k that work with "DSK4." but not "TIPI."
 
-No other disk manager has been tested or is expected to work. 
+Traditional TI disk controllers focus on sector IO. This is not supported. 
+
+I have written a new command line oriented disk manager, called Force Command, that you can find on Atariage.
 
 ## Q: Is TIPI compatible with all old software?
 
-A: No. See the [Compatibility] page for known problems.
+A: No. See [Known-incompatible-software]
 
 ## Q: How do I upgrade the software?
 
@@ -40,7 +42,7 @@ A: Nope... just a proof of concept.
 
 ## Q: The TI is looking for a file name GAME/S but I get an error. What should I do?
 
-A: TIPI looks at the host filesystem name of your files. It does not look inside the TIFILES header. A TI file named with '/' or '\' should use a '.' instead. TIPI will transform requested slashes, to host filesystem dots.
+A: TIPI looks at the host filesystem name of your files. It does not look inside the TIFILES header. A TI file named with '/' or '\' should use a '.' on the host os instead. TIPI will transform requested slashes, to host filesystem dots.
 
 ## Q: What is the TI directory separater character?
 
