@@ -7,10 +7,10 @@
 * DSK1. - Mappable alias for any directory under "TIPI."
 * DSK2. - " "
 * DSK3. - " "
-* DSK4. - Alias for "TIPI." compatible with DM2K level 2 IO access
+* DSK4. - " "
 * DSK.  - Volume name search device
 
-Manage DSK1-3 mappings in PI.CONFIG or with TIPICFG program.
+Manage DSK1-4 mappings in PI.CONFIG or with TIPICFG program.
 
 ## Web device names:
 

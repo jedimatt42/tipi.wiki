@@ -2,7 +2,7 @@
 
 Most TI software expects support files to be on DSK1.
 
-TIPI can map directories on the TIPI. device to drives such as DSK1. DSK2. and DSK3.
+TIPI can map directories on the TIPI. device to drives such as DSK1. DSK2. DSK3. and DSK4.
 
 ## Auto mode
 

@@ -10,6 +10,7 @@ Generally, just manage this from TIPI.TIPICFG (CALL TIPI w/no args)
 * DSK1_DIR
 * DSK2_DIR
 * DSK3_DIR
+* DSK4_DIR
 * URI1
 * URI2
 * URI3
@@ -19,18 +20,22 @@ Generally, just manage this from TIPI.TIPICFG (CALL TIPI w/no args)
 
 ## Floppy PATH aliasing
 
-DSK1_DIR, DSK2_DIR, DSK3_DIR may be set to a path in TI syntax ('.' separaters not '/') underneath the TIPI. base folder to allow
-some compatibility with programs that require Level 3 and some Level 2 IO. To disable this aliasing clear the value.
+DSK1_DIR, DSK2_DIR, DSK3_DIR, DSK4_DIR may be set to a path in TI syntax ('.' separaters not '/') underneath the TIPI. base folder to allow some compatibility with programs that require Level 3 and some Level 2 IO. To disable this aliasing clear the value.
 
-When the value is set, the volume name for the aliased disk will be reported as the name of the directory it is mapped to. 
+When the value is set, the volume name for the aliased disk will be reported as the name of the folder it is mapped to. 
 
 Directories may be nested. 
 
-The mapping should not end in a '.' 
+To map to the base folder, use a value of just a single dot '.'
 
 Examples:
 
 * DSK1_DIR=TIARTIST.INSCEBOT
+  * maps DSK1 to TIPI.TIARTIST.INSCEBOT with volumne name INSCEBOT
+* DSK2_DIR=.
+  * maps DSK2 to TIPI with volume name TIPI
+* DSK3_DIR=
+  * unmaps DSK3
 
 ## Example working in BASIC
 
