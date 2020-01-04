@@ -26,6 +26,7 @@ Manage these mappings in PI.CONFIG or with TIPICFG program.
 
 This device supports an extensible set of special file handlers. Currently we have the following:
 
+* PI.PIO - print to PDF
 * PI.CLOCK - fetches a timestamp whenever a record is read
 * PI.TCP - read/write access to sockets
 * PI.HTTP / PI.http - read access to web hosted files
