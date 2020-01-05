@@ -43,4 +43,23 @@ print_2020_01_04_T09_27_20.pdf
 print_2020_01_04_T09_16_34_a4.pdf
 ```
 
+## Spool Continuation
+
+Some programs open, and close the printer device multiple times while printing. This was of no consequence for dot-matrix printers. For PDF conversion, the PDF document is defined by the life of the spool.
+
+Most programs are well behaved on the TI. There was no real consequence to keeping the printer open while processing other files, unless they needed more VDP RAM. TI-Writer and TI-Artist are known to not need this option.
+
+So, for example, certificate 99 is one such program that requires closing the printer device a few times during the print job. 
+
+To get around this, you specify the printer device as `PI.PIO.CR.SP`. When no previous spool is still open, this will create a new spool. As the program opens and closes the device, it will accumulate the output into this same spool. When the program is complete, the spool will still be available.
+
+To finalize the spool and convert to a PDF, you will then have to go into TI BASIC and open and close the device without the `.SP` option.
+
+```
+OPEN #1:"PI.PIO"
+CLOSE #1
+```
+
+At this point the PDF conversion will take place, and close will return when conversion is complete.
+
 ### Since version 1.43
