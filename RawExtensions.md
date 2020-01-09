@@ -9,9 +9,11 @@ They can be extended through the existing messaging interface.
 
 There are currently 3 such extensions:
 
-* Mouse
-* Network Variables
-* TCP
+| Type | Extension         | Description                            |
+| ---- | ----              | ----                                   | 
+| 0x20 | Mouse             | Read usb mouse data                    |
+| 0x21 | Network Variables | High level data sharing for myti99.com |
+| 0x22 | TCP               | Client socket connections              |
 
 To aid in this, the python side of reading and writing messages is encapsulated in TipiMessage.py.
 And the TI assembly routines are in the DSR ROM and indexed at well known locations in the ROM:
