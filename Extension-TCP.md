@@ -49,7 +49,7 @@ Server sockets are not opened, instead you bind a listening port, and then accep
 
 To facilitate this, 3 additional commands are available that process server sockets. Each of these have a server-byte parameter instead of a handle-byte. This server-byte is another handle, but used to identify which bound server socket to interact with when later accepting, or unbinding. The server-byte value can be from 0-255.
 
-For command 0x05 bind / follow with an interface address and port string separated by a colon. The interface address can be '*' to allow incoming connections to all network interfaces on the Raspberry PI. A typical message sequence to listen on all interfaces port 8080:
+For command 0x05 bind / follow with an interface address and port string separated by a colon. The interface address can be '*' to allow incoming connections to all network interfaces on the Raspberry PI. This will return a 255 if binding is successful, or 0 if it fails. A typical message sequence to listen on all interfaces port 8080:
 
 ```0x22 0x00 0x05 '*' ':' '8' '0' '8' '0'```
 
