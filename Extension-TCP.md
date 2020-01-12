@@ -57,7 +57,7 @@ For command 0x06 unbind / no additional parameters. A message to unbind server s
 
 ```0x22 0x00 0x06```
 
-For comand 0x07 accept / no additional parameters. Accept will not block. It will return 255 if no incoming socket is connected. If a socket is connected, it will return a handle-byte to be used with the read, write, and close commands. A message to accept a connection from server socket bound as 0x00:
+For comand 0x07 accept / no additional parameters. Accept will not block. It will return 0 if no incoming socket is connected. If a socket is connected, it will return a handle-byte from 1-255 to be used with the read, write, and close commands. A message to accept a connection from server socket bound as 0x00:
 
 ```0x22 0x00 0x07```
 

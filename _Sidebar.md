@@ -26,6 +26,7 @@ Details:
 * [PI.PIO](/jedimatt42/tipi/wiki/PI.PIO)
 * [PI.SHUTDOWN](/jedimatt42/tipi/wiki/PI.SHUTDOWN)
 * [PI.STATUS](/jedimatt42/tipi/wiki/PI.STATUS)
+* [PI.TCP](/jedimatt42/tipi/wiki/PI.TCP)
 * [PI.VARS](/jedimatt42/tipi/wiki/PI.VARS)
 * [RawExtensions](/jedimatt42/tipi/wiki/RawExtensions)
 * [Extension-Mouse](/jedimatt42/tipi/wiki/Extension-Mouse)
