@@ -74,7 +74,7 @@ A: SSH into the PI from a PC (use Putty, or an SSH client you are familiar with)
 
 ```
 cd /home/tipi/tipi/setup
-sudo ./upgrade --upgrade
+sudo ./upgrade.sh --upgrade
 ```
 
 It will prompt again for the tipi user password.  Watch what happens, if it errors, feel free to PM me on atariage.com, I am Jedimatt42. Preferrably, have a copy of the information from the failing screen.
