@@ -50,6 +50,7 @@ Attach the included cables between the PI and TIPI board.
 1. Use the first 5 pin cable to connect the blue wires.
 2. Use the second 5 pin cable to connect the purple wires.
 3. Ensure they maintain the depicted orientation.
+4. if you are still not sure consult this page for more detail: https://github.com/jedimatt42/tipi/wiki/TIPI-to-PI-Wiring
 
 ![cable-diagram](images/wiring.png)
 
