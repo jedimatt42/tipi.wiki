@@ -41,17 +41,13 @@ Flash the SD Card Image to a 2GB or greater micro-sd card.
 I would recommend using [Etcher](https://etcher.io/) to flash 
 the image. It is supported for Linux, Windows and OS X.
 
-## Connect the PI
+## Connect to the PI
 
-**Warning: connecting the cables wrong can result in destroying the CPLD on the TIPI board.**
+Carefully follow the details on the [TIPI-to-PI-Wiring](TIPI-to-PI-Wiring) page for pinouts and illustrations depicting proper wiring between the TIPI board and the Raspberry PI. 
 
-Attach the included cables between the PI and TIPI board. 
+**Warning, connecting to Raspberry PI pins 2 & 4 will destroy the CPLD on the TIPI pcb**
 
-1. Use the first 5 pin cable to connect the blue wires.
-2. Use the second 5 pin cable to connect the purple wires.
-3. Ensure they maintain the depicted orientation.
-
-![cable-diagram](images/wiring.png)
+## Connect to the TI-99/4A
 
 Now plug the TIPI board into your 32K board. Make sure the 32K board power jumper is set to 'ext', and that a proper tip positive 5 volt power supply is used with the 32k board.
 
@@ -103,8 +99,9 @@ and running. When it is done, you should see an IP address.
 
 ### Grow your sd-card partition 
 
-If your sd-card is larger than 2GB, you can ssh into the Raspberry PI, and use 
-raspi-config to extend the partion to enable all of your space. 
+** Old sd-card images (before Novvember 2019) were 2GB images and must be installed to 4GB or larger sd-cards. The root filesystem must be expanded to fill the remaining space. Below is the procedure to do this. New images are 4GB already, and do not have to be expanded, although you are limited to 4GB if you do not.**
+
+You can ssh into the Raspberry PI, and use raspi-config to extend the partion to enable all of your space. 
 
 Login to the raspberry PI from your TI by going into TI BASIC and entering:
 

@@ -54,9 +54,11 @@ TIPI Connection to PI looks like:
 |   9  | 39 |   | 40 | 10   |
 
 
-**Warning: connecting the cables to the wrong end of the Raspberry PI can result in destroying the CPLD on the TIPI board.**
+**Warning: connecting the cables to the +5V pins, 2 & 4, of the Raspberry PI will result in destroying the CPLD on the TIPI board.**
 
 
-![pi-wiring](images/wiring.png)
+![Dupont_Wires_A.png](images/Dupont_Wires_A.png)
+
+![Dupont_Wires_B.png](images/Dupont_Wires_B.png)
 
 
