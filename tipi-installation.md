@@ -97,6 +97,10 @@ and running. When it is done, you should see an IP address.
 
 **Note: At this point an upgrade may be presented. For best results grow the sd-card partition first!**
 
+#### Manual WiFi Setup
+
+If you have special configuration requirements, the Raspberry PI sd-card image supports a headless bootstrap model. You create a `wpa_supplicant.conf` file in the `boot` with the necessary WiFi configuration details. Follow the guidance provided at [raspberrypi.org headless.md](https://www.raspberrypi.org/documentation/configuration/wireless/headless.md).
+
 ### Grow your sd-card partition 
 
 ** Old sd-card images (before Novvember 2019) were 2GB images and must be installed to 4GB or larger sd-cards. The root filesystem must be expanded to fill the remaining space. Below is the procedure to do this. New images are 4GB already, and do not have to be expanded, although you are limited to 4GB if you do not.**
