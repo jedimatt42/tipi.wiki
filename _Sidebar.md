@@ -14,6 +14,7 @@ Usage:
 * [BASIC-CALLs](/jedimatt42/tipi/wiki/BASIC-CALLs)
 * [Auto-mapping](/jedimatt42/tipi/wiki/Auto-mapping)
 * [File-name-rules](/jedimatt42/tipi/wiki/File-name-rules)
+* [Downloads](/jedimatt42/tipi/wiki/Downloads)
 
 Details:
 
