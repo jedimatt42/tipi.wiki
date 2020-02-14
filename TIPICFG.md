@@ -48,7 +48,7 @@ The top of the display provides various pieces of information including:
 * version of TIPI's raspberry pi software
 * version of the DSR Eprom (as a date)
 
-Next we have the drive/device mappings that allow using DSK1-4, and URI1-3 as shortcuts.
+Next we have the drive/device mappings that allow using DSK1-4, and URI1-3 as shortcuts. The rules for what values can be in the mappings are defined in [PI.CONFIG](PI.CONFIG).
 
 Press the number or letter next to the mapping to begin editing. Editing features arrow keys, F1, F3 (both have bugs). Spaces are not allowed. A quick way to truncate is to insert a space.
 

@@ -10,7 +10,7 @@
 * DSK4. - " "
 * DSK.  - Volume name search device
 
-Manage DSK1-4 mappings in PI.CONFIG or with TIPICFG program.
+Manage DSK1-4 mappings in [PI.CONFIG](PI.CONFIG) or with [TIPICFG](TIPICFG) program.
 
 ## Web device names:
 
@@ -18,7 +18,7 @@ Manage DSK1-4 mappings in PI.CONFIG or with TIPICFG program.
 * URI2. - " " 
 * URI3. - " "
 
-Manage these mappings in PI.CONFIG or with TIPICFG program.
+Manage these mappings in [PI.CONFIG](PI.CONFIG) or with [TIPICFG](TIPICFG) program.
 
 ## Other Devices:
 
