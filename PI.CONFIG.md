@@ -17,6 +17,7 @@ Generally, just manage this from TIPI.TIPICFG (CALL TIPI w/no args)
 * WPA_SSID
 * WPA_PSK
 * TIPI_NAME
+* TZ
 
 ## Floppy PATH aliasing
 
@@ -61,4 +62,15 @@ Here is an example that prints the configuration:
 40 GOTO 20
 ```
 
-TODO: Show proper eof detection instead of running until error. Show finding a named record by parsing the string.
+## Timezone setting
+
+```
+10 OPEN #1:"PI.CONFIG", DISPLAY, VARIABLE 80, OUTPUT
+20 INPUT "Enter timezone to set:":TZ$
+30 PRINT #1:"TZ="&TZ$
+40 CLOSE #1
+```
+
+For a list of timezone values see: [timezones](timezones)
+
+
