@@ -73,4 +73,5 @@ Here is an example that prints the configuration:
 
 For a list of timezone values see: [timezones](timezones)
 
+Note: the values are case sensitive. 
 

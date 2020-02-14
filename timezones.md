@@ -1,5 +1,7 @@
 # Timezones supported by Raspbian (as of January 2020)
 
+NOTE: These values are case-sensitive
+
 * Africa/Abidjan
 * Africa/Accra
 * Africa/Addis_Ababa
