@@ -37,6 +37,7 @@ Details:
 * [crubase](/jedimatt42/tipi/wiki/crubase)
 * [Design](/jedimatt42/tipi/wiki/Design)
 * [TIPI-Protocol](/jedimatt42/tipi/wiki/TIPI-Protocol)
+* [Troubleshooting](/jedimatt42/tipi/wiki/Troubleshooting)
 * [Sideport-BOM](/jedimatt42/tipi/wiki/Sideport-BOM)
 * [TipiPEB-BOM](/jedimatt42/tipi/wiki/TipiPEB-BOM)
 * [CPLD-Programming-With-PI](CPLD-Programming-With-PI)
