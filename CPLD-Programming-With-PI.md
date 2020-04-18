@@ -63,7 +63,7 @@ You should have a file named tipi_top.jed
 Test that the JTAG chain recognizes the CPLD
 
 ```
-sudo xc3sprog -c sysfsgpio
+sudo xc3sprog -c sysfsgpio_creator
 ```
 
 You should see:
@@ -83,7 +83,7 @@ JTAG loc.:   0  IDCODE: 0x59608093  Desc:                      XC95144XL Rev: E 
 Program the CPLD
 
 ```
-sudo xc3sprog -v -c sysfsgpio -p 0 tipi_top.jed:w
+sudo xc3sprog -v -c sysfsgpio_creator -p 0 tipi_top.jed:w
 ```
 
 When it is complete you should see:
