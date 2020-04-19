@@ -43,7 +43,7 @@ For 0x04 read / follow with max size to read as int (two bytes, [msb,lsb]). Tipi
 
 ```0x22 0x00 0x04 0x02 0x00```
 
-### Server Sockets - *not yet implemented*
+### Server Sockets
 
 Server sockets are not opened, instead you bind a listening port, and then accept incoming connections. A successful accept creates a socket handle that you can use just like client sockets with read, write, and close. Then when you are done listening, unbind the server socket. This will close all connected sockets.
 
@@ -57,7 +57,6 @@ For command 0x06 unbind / no additional parameters. A message to unbind server s
 
 ```0x22 0x00 0x06```
 
-For comand 0x07 accept / no additional parameters. Accept will not block. It will return 0 if no incoming socket is connected. If a socket is connected, it will return a handle-byte from 1-255 to be used with the read, write, and close commands. A message to accept a connection from server socket bound as 0x00:
+For command 0x07 accept / no additional parameters. Accept will not block. It will return 0 if no incoming socket is connected. It will return 255 if the server socket is invalid. If a socket is connected, it will return a handle-byte from 1-254 to be used with the read, write, and close commands. A message to accept a connection from server socket bound as 0x00:
 
 ```0x22 0x00 0x07```
-
