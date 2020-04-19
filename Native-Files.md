@@ -18,4 +18,5 @@ Files with none of the above name patterns will appear to the TI-99/4A as DISPLA
 These files may not be written to.
 
 For details on xbas99, see the xdt99 suite: https://github.com/endlos99/xdt99
+
 For details on Tidbit, see https://github.com/dnotq/tidbit
