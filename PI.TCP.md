@@ -47,7 +47,9 @@ Finally close the socket:
 
 Server sockets can be opened to listen for incoming connections. The device name format:
 
-```"PI.TCP=" <interface-addr> ":" <port> "." ("BIND"|<handle>)```
+```
+"PI.TCP=" <interface-addr> ":" <port> "." ("BIND"|<handle>)
+```
 
 Open a listening port with the `.BIND` suffix. The `interface-addr` may be `*` to bind to all network interfaces, such as if you have an ethernet connection and wifi connection in the PI.
 
@@ -62,7 +64,7 @@ To accept an incoming connection, read a numeric value that will become the suff
 30 IF HANDLE=0 THEN 20
 ```
 
-Once a non-zero connection response is made, the stream to that connection can be opened.
+Once a non-zero connection response is made, the stream to that connection can be opened. If 255 is returned, there is a problem with the bound port, and it might have to be closed and will have to be re-established.
 
 ```
 40 OPEN #2:"PI.TCP=*:8080."&STR$(HANDLE)
@@ -90,3 +92,41 @@ To release the listening port close the original device that had the `.BIND` suf
 1000 CLOSE #1
 ```
 
+Here is a complete example mini-bbs with error handling in 'Tidbit' style Extended BASIC:
+
+```
+BEGIN:
+    ON ERROR BINDERR
+    OPEN #1:"PI.TCP=*:8080.BIND"
+    PRINT "Bound server port 8080"
+POLCON:
+    ON ERROR SOCERR
+    INPUT #1:HANDLE
+    IF HANDLE=255 THEN ACCERR
+    IF HANDLE<>0 THEN GETCON
+    CALL SOUND(1000,40000,30)
+    GOTO POLCON
+GETCON:
+    OPEN #2:"PI.TCP=*:8080."&STR$(HANDLE)
+    PRINT #2:"Hello, I am a TI-99/4A"&CHR$(13)&CHR$(10)
+    PRINT #2:"Who are you? "
+GETNAME:
+    LINPUT #2:LINE$
+    IF LINE$="" THEN GETNAME
+    PRINT "Login from: "&LINE$
+    PRINT #2:"Hello "&LINE$&CHR$(13)&CHR$(10)
+    CLOSE #2
+    GOTO POLCON
+ACCERR:
+    PRINT "Accept Error"
+SOCERR:
+    PRINT "Closing port"
+    ON ERROR SOCE2
+    CLOSE #1
+SOCE2:
+    CALL SOUND(1000,40000,30)
+    GOTO BEGIN
+BINDERR:
+    CALL SOUND(3000,40000,30)
+    GOTO BEGIN
+```
