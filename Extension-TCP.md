@@ -6,20 +6,20 @@ Represent socket access from Raw extensions. This is registered as 0x22 in RawEx
 
 Client Socket Commands
 
-| command | Message format                                  |
-| ----    | ----                                            |
-| open    | 0x22 + handle-byte + 0x01 + "hostname:port"     |
-| close   | 0x22 + handle-byte + 0x02                       |
-| write   | 0x22 + handle-byte + 0x03 + [ data array ]      |
-| read    | 0x22 + handle-byte + 0x04 + size-msb + size-lsb |
+| command | Message format                                  | Errors                |
+| ----    | ----                                            | ----                  |
+| open    | 0x22 + handle-byte + 0x01 + "hostname:port"     | 0 : failed to connect |
+| close   | 0x22 + handle-byte + 0x02                       | n/a                   |
+| write   | 0x22 + handle-byte + 0x03 + [ data array ]      | 0 : failed to write   |
+| read    | 0x22 + handle-byte + 0x04 + size-msb + size-lsb | n/a                   |
 
 Server Socket Commands
 
-| command | Message format                                  |
-| ----    | ----                                            |
-| bind    | 0x22 + server-byte + 0x05 + "interface:port"    |
-| unbind  | 0x22 + server-byte + 0x06                       |
-| accept  | 0x22 + server-byte + 0x07                       |
+| command | Message format                                  | Errors                                        |
+| ----    | ----                                            | ----                                          |
+| bind    | 0x22 + server-byte + 0x05 + "interface:port"    | 0 : failed to bind                            |
+| unbind  | 0x22 + server-byte + 0x06                       | n/a                                           |
+| accept  | 0x22 + server-byte + 0x07                       | 0 : no connection, 255 : server socket failed |
 
 Send a message starting with 0x22 as the first byte. The second byte should be socket handle number to use. The third byte is the command to process, followed by command specific arguments.
 
@@ -43,6 +43,8 @@ For 0x04 read / follow with max size to read as int (two bytes, [msb,lsb]). Tipi
 
 ```0x22 0x00 0x04 0x02 0x00```
 
+Note on read - if the remote system disconnects, it will not be detected by reading alone. However, attempts to write will eventually fail in the case of a remote initiated disconnect.
+
 ### Server Sockets
 
 Server sockets are not opened, instead you bind a listening port, and then accept incoming connections. A successful accept creates a socket handle that you can use just like client sockets with read, write, and close. Then when you are done listening, unbind the server socket. This will close all connected sockets.
@@ -60,3 +62,5 @@ For command 0x06 unbind / no additional parameters. A message to unbind server s
 For command 0x07 accept / no additional parameters. Accept will not block. It will return 0 if no incoming socket is connected. It will return 255 if the server socket is invalid. If a socket is connected, it will return a handle-byte from 1-254 to be used with the read, write, and close commands. A message to accept a connection from server socket bound as 0x00:
 
 ```0x22 0x00 0x07```
+
+Note: close and unbind respond with a constant message of `0x255`, and that must be received, before more messages can be sent.
