@@ -1,8 +1,10 @@
 # Bill of Materials for TIPI PEB
 
-| Designator | Package | Quantity | Designation | Supplier and ref | URL |
+| Designator | Package | Quantity | Designation | 
+| Supplier and ref | URL |
 | --- | --- | --- | --- | --- | --- |
-| U6 | TQFP-100_14x14mm_Pitch0.5mm | 1 | XC95144XL-TQ100 CPLD | DigiKey | https://www.digikey.com/product-detail/en/xilinx-inc/XC95144XL-10TQG100C/122-1372-ND/826975 |
+| U6 | TQFP-100_14x14mm_Pitch0.5mm | 1 | XC95144XL-TQ100 CPLD | DigiKey | |
+| https://www.digikey.com/product-detail/en/xilinx-inc/XC95144XL-10TQG100C/122-1372-ND/826975 |
 |  | DIP-28_W15.24mm_Socket | 1 | 27C256 EPROM | Jameco | https://www.jameco.com/webapp/wcs/stores/servlet/ProductDisplay?storeId=10001&langId=-1&catalogId=10001&productId=39714 |
 | U2 | DIP-28_W15.24mm_Socket | 1 | DIP-28 15.24mm Socket | Jameco | https://www.jameco.com/webapp/wcs/stores/servlet/ProductDisplay?storeId=10001&langId=-1&catalogId=10001&productId=112272 |
 | U1 | TSSOP-16 | 1 | 74HCT138 | DigiKey | https://www.digikey.com/product-detail/en/texas-instruments/SN74HCT138PWR/296-8388-1-ND/376700
