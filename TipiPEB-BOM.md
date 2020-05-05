@@ -24,15 +24,21 @@
     * [Digikey 1139819](https://www.digikey.com/product-detail/en/on-semiconductor/MMBT4401LT1G/MMBT4401LT1GOSCT-ND/1139819)
 * 7x R1,R2,R3,R4,R5,R10,R12 - R_0805_HandSoldering - 1k ohm resistor
     * [Digikey 731165](https://www.digikey.com/product-detail/en/yageo/RC0805JR-071KL/311-1.0KARCT-ND/731165)
-
-| Designator | Package | Quantity | Designation | Supplier and ref | Url |
-| --- | --- | --- | --- | --- | --- |
-| R6 | R_0805_HandSoldering | 1 | 330 ohm resistor | DigiKey | https://www.digikey.com/product-detail/en/stackpole-electronics-inc/RMCF0805JT330R/RMCF0805JT330RCT-ND/1942547 |
-| U7 | TSSOP-20 | 1 | 74HCT245 bus transceiver | DigiKey | https://www.digikey.com/product-detail/en/nexperia-usa-inc/74HCT245PW,118/1727-6353-1-ND/2762864 |
-| R7,R8,R9,R11,R13 | R_0805_HandSoldering | 5 | 10k ohm resistor | DigiKey | https://www.digikey.com/product-detail/en/yageo/RC0805JR-0710KL/311-10KARCT-ND/731188 |
-| C14,C15 | C_0805_HandSoldering | 2 | 10uf capacitor | DigiKey | https://www.digikey.com/product-detail/en/kemet/C0805C106K8PACTU/399-4925-1-ND/1090920 |
-| C16,C17 | C_0805_HandSoldering | 2 | 22uf capacitor | DigiKey | https://www.digikey.com/product-detail/en/samsung-electro-mechanics/CL21A226MOCLRNC/1276-6780-1-ND/5961639 |
-| U8 | SOT-223 | 1 | LM1117-3.3 | DigiKey | https://www.digikey.com/product-detail/en/texas-instruments/LM1117MPX-3.3-NOPB/LM1117MPX-3.3-NOPBCT-ND/1010516 |
-| U9 | SOT-223 | 1 | 7805_TO220 | DigiKey | https://www.digikey.com/product-detail/en/texas-instruments/LM7805MP-NOPB/296-44517-1-ND/6110826
-|  | TIPI PEB PCB | 1 | TIPI-PEB |  | https://github.com/jedimatt42/tipi/tree/master/hardware/tipi-peb-kicad |
-| Cable | 1x5 Dupont connector cable | 2 |  | ebay gutlizqun | https://www.ebay.com/itm/10x-5P-5Pin-Dupont-Wire-Female-to-Female-Cable-Line-2-54mm-For-Arduino-30cm-1ft-/252877032089?hash=item3ae0a54a99 |
+* 1x R6 - R_0805_HandSoldering - 330 ohm resistor
+    * [Digikey 1942547](https://www.digikey.com/product-detail/en/stackpole-electronics-inc/RMCF0805JT330R/RMCF0805JT330RCT-ND/1942547)
+* 1x U7 - TSSOP-20 - 74HCT245 bus transceiver
+    * [Digikey 2762864](https://www.digikey.com/product-detail/en/nexperia-usa-inc/74HCT245PW,118/1727-6353-1-ND/2762864)
+* 5x R7,R8,R9,R11,R13 - R_0805_HandSoldering - 10k ohm resistor 
+    * [Digikey 731188](https://www.digikey.com/product-detail/en/yageo/RC0805JR-0710KL/311-10KARCT-ND/731188)
+* 2x C14,C15 - C_0805_HandSoldering - 10uf capacitor
+    * [Digikey 1090920](https://www.digikey.com/product-detail/en/kemet/C0805C106K8PACTU/399-4925-1-ND/1090920)
+* 2x C16,C17 - C_0805_HandSoldering - 22uf capacitor
+    * [Digikey 5961639](https://www.digikey.com/product-detail/en/samsung-electro-mechanics/CL21A226MOCLRNC/1276-6780-1-ND/5961639)
+* 1x U8 - SOT-223 - LM1117-3.3
+    * [Digikey 1010516](https://www.digikey.com/product-detail/en/texas-instruments/LM1117MPX-3.3-NOPB/LM1117MPX-3.3-NOPBCT-ND/1010516)
+* 1x U9 - SOT-223 - 7805_TO220
+    * [Digikey 6110826](https://www.digikey.com/product-detail/en/texas-instruments/LM7805MP-NOPB/296-44517-1-ND/6110826)
+* 1x TIPI PEB PCB - TIPI-PEB
+    * [github jedimatt42](https://github.com/jedimatt42/tipi/tree/master/hardware/tipi-peb-kicad)
+* 2x Cable - 1x5 Dupont connector cable
+    * [Ebay item3ae0a54a99](https://www.ebay.com/itm/10x-5P-5Pin-Dupont-Wire-Female-to-Female-Cable-Line-2-54mm-For-Arduino-30cm-1ft-/252877032089?hash=item3ae0a54a99)
