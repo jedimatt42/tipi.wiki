@@ -2,13 +2,15 @@
 
 * 1x U6 - TQFP-100_14x14mm_Pitch0.5mm - XC95144XL-TQ100 CPLD
     * [Digikey 826975](https://www.digikey.com/product-detail/en/xilinx-inc/XC95144XL-10TQG100C/122-1372-ND/826975)
+* 1x U2 - DIP-28_W15.24mm - 27C256 EPROM
+    * [Jameco 39714](https://www.jameco.com/webapp/wcs/stores/servlet/ProductDisplay?storeId=10001&langId=-1&catalogId=10001&productId=39714)
+* 1x U2 - DIP-28_W15.24mm - DIP-28 15.24mm Socket
+    * [Jameco 112272](https://www.jameco.com/webapp/wcs/stores/servlet/ProductDisplay?storeId=10001&langId=-1&catalogId=10001&productId=112272)
+* 1x U1 - TSSOP-16 - 74HCT138 
+    * [Digikey 376700](https://www.digikey.com/product-detail/en/texas-instruments/SN74HCT138PWR/296-8388-1-ND/376700)
 
 | Designator | Package | Quantity | Designation | Supplier and ref | Url |
 | --- | --- | --- | --- | --- | --- |
-| U6 | TQFP-100_14x14mm_Pitch0.5mm | 1 | XC95144XL-TQ100 CPLD | DigiKey | https://www.digikey.com/product-detail/en/xilinx-inc/XC95144XL-10TQG100C/122-1372-ND/826975 |
-|  | DIP-28_W15.24mm_Socket | 1 | 27C256 EPROM | Jameco | https://www.jameco.com/webapp/wcs/stores/servlet/ProductDisplay?storeId=10001&langId=-1&catalogId=10001&productId=39714 |
-| U2 | DIP-28_W15.24mm_Socket | 1 | DIP-28 15.24mm Socket | Jameco | https://www.jameco.com/webapp/wcs/stores/servlet/ProductDisplay?storeId=10001&langId=-1&catalogId=10001&productId=112272 |
-| U1 | TSSOP-16 | 1 | 74HCT138 | DigiKey | https://www.digikey.com/product-detail/en/texas-instruments/SN74HCT138PWR/296-8388-1-ND/376700
 | U3,U4,U5 | TSSOP-20 | 3 | 74HCT244 | DigiKey | https://www.digikey.com/product-detail/en/texas-instruments/SN74HCT244PWR/296-8402-1-ND/376688
 | C1,C2,C3,C4,C5,C6,C7,C8,C9,C10,C11,C12,C13 | C_0805_HandSoldering | 13 | 0.1uf capacitor | DigiKey | https://www.digikey.com/product-detail/en/avx-corporation/08055C104MAT2A/478-3351-1-ND/930143 |
 | JTAG1 | IDC_Header_Straight_10pins | 1 | AVR-JTAG-10  header block | DigiKey | https://www.digikey.com/product-detail/en/amphenol-fci/67997-410HLF/609-3243-ND/1878475 |
