@@ -1,7 +1,6 @@
 # Bill of Materials for TIPI PEB
 
-| Designator | Package | Quantity | Designation | 
-| Supplier and ref | URL |
+| Designator | Package | Quantity | Designation | Supplier and ref | Url |
 | --- | --- | --- | --- | --- | --- |
 | U6 | TQFP-100_14x14mm_Pitch0.5mm | 1 | XC95144XL-TQ100 CPLD | DigiKey | |
 | https://www.digikey.com/product-detail/en/xilinx-inc/XC95144XL-10TQG100C/122-1372-ND/826975 |
