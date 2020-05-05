@@ -20,11 +20,13 @@
     * [Digikey 3441725](https://www.digikey.com/product-detail/en/cnc-tech/3020-10-0200-00/1175-1615-ND/3441725)
 * 1x CRUBASE1 - Pin_Header_Straight_2x04_Pitch2.54mm - CONN_02X04 header block
     * [Digikey 1487877](https://www.digikey.com/product-detail/en/amphenol-fci/67996-408HLF/609-3391-ND/1487877)
+* 1x Q1 - SOT-23 - Q_NPN_BCE transistor
+    * [Digikey 1139819](https://www.digikey.com/product-detail/en/on-semiconductor/MMBT4401LT1G/MMBT4401LT1GOSCT-ND/1139819)
+* 7x R1,R2,R3,R4,R5,R10,R12 - R_0805_HandSoldering - 1k ohm resistor
+    * [Digikey 731165](https://www.digikey.com/product-detail/en/yageo/RC0805JR-071KL/311-1.0KARCT-ND/731165)
 
 | Designator | Package | Quantity | Designation | Supplier and ref | Url |
 | --- | --- | --- | --- | --- | --- |
-| Q1 | SOT-23 | 1 | Q_NPN_BCE transistor | DigiKey | https://www.digikey.com/product-detail/en/on-semiconductor/MMBT4401LT1G/MMBT4401LT1GOSCT-ND/1139819 |
-| R1,R2,R3,R4,R5,R10,R12 | R_0805_HandSoldering | 7 | 1k ohm resistor | DigiKey | https://www.digikey.com/product-detail/en/yageo/RC0805JR-071KL/311-1.0KARCT-ND/731165 |
 | R6 | R_0805_HandSoldering | 1 | 330 ohm resistor | DigiKey | https://www.digikey.com/product-detail/en/stackpole-electronics-inc/RMCF0805JT330R/RMCF0805JT330RCT-ND/1942547 |
 | U7 | TSSOP-20 | 1 | 74HCT245 bus transceiver | DigiKey | https://www.digikey.com/product-detail/en/nexperia-usa-inc/74HCT245PW,118/1727-6353-1-ND/2762864 |
 | R7,R8,R9,R11,R13 | R_0805_HandSoldering | 5 | 10k ohm resistor | DigiKey | https://www.digikey.com/product-detail/en/yageo/RC0805JR-0710KL/311-10KARCT-ND/731188 |
