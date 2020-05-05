@@ -8,15 +8,21 @@
     * [Jameco 112272](https://www.jameco.com/webapp/wcs/stores/servlet/ProductDisplay?storeId=10001&langId=-1&catalogId=10001&productId=112272)
 * 1x U1 - TSSOP-16 - 74HCT138 
     * [Digikey 376700](https://www.digikey.com/product-detail/en/texas-instruments/SN74HCT138PWR/296-8388-1-ND/376700)
+* 3x U3,U4,U5 - TSSOP-20 - 74HCT244
+    * [Digikey 376688](https://www.digikey.com/product-detail/en/texas-instruments/SN74HCT244PWR/296-8402-1-ND/376688)  
+* 13x C1,C2,C3,C4,C5,C6,C7,C8,C9,C10,C11,C12,C13 - C_0805_HandSoldering - 0.1uf capacitor 
+    * [Digikey 930143](https://www.digikey.com/product-detail/en/avx-corporation/08055C104MAT2A/478-3351-1-ND/930143)
+* 1x JTAG1 - IDC_Header_Straight_10pins - AVR-JTAG-10  header block 
+    * [Digikey 1878475](https://www.digikey.com/product-detail/en/amphenol-fci/67997-410HLF/609-3243-ND/1878475)
+* 1x D1 - LED_D3.0mm - LED_ALT 
+    * [Digikey 518819](https://www.digikey.com/product-detail/en/lumex-opto-components-inc/SSL-LX3054SRD/67-2206-ND/518819)
+* 1x RPi1 - IDC_Header_Straight_10pins - RPI_CONN_02X05 header block
+    * [Digikey 3441725](https://www.digikey.com/product-detail/en/cnc-tech/3020-10-0200-00/1175-1615-ND/3441725)
+* 1x CRUBASE1 - Pin_Header_Straight_2x04_Pitch2.54mm - CONN_02X04 header block
+    * [Digikey 1487877](https://www.digikey.com/product-detail/en/amphenol-fci/67996-408HLF/609-3391-ND/1487877)
 
 | Designator | Package | Quantity | Designation | Supplier and ref | Url |
 | --- | --- | --- | --- | --- | --- |
-| U3,U4,U5 | TSSOP-20 | 3 | 74HCT244 | DigiKey | https://www.digikey.com/product-detail/en/texas-instruments/SN74HCT244PWR/296-8402-1-ND/376688
-| C1,C2,C3,C4,C5,C6,C7,C8,C9,C10,C11,C12,C13 | C_0805_HandSoldering | 13 | 0.1uf capacitor | DigiKey | https://www.digikey.com/product-detail/en/avx-corporation/08055C104MAT2A/478-3351-1-ND/930143 |
-| JTAG1 | IDC_Header_Straight_10pins | 1 | AVR-JTAG-10  header block | DigiKey | https://www.digikey.com/product-detail/en/amphenol-fci/67997-410HLF/609-3243-ND/1878475 |
-| D1 | LED_D3.0mm | 1 | LED_ALT | DigiKey | https://www.digikey.com/product-detail/en/lumex-opto-components-inc/SSL-LX3054SRD/67-2206-ND/518819
-| RPi1 | IDC_Header_Straight_10pins | 1 | RPI_CONN_02X05 header block | DigiKey | https://www.digikey.com/product-detail/en/cnc-tech/3020-10-0200-00/1175-1615-ND/3441725 |
-| CRUBASE1 | Pin_Header_Straight_2x04_Pitch2.54mm | 1 | CONN_02X04  header block | DigiKey | https://www.digikey.com/product-detail/en/amphenol-fci/67996-408HLF/609-3391-ND/1487877 |
 | Q1 | SOT-23 | 1 | Q_NPN_BCE transistor | DigiKey | https://www.digikey.com/product-detail/en/on-semiconductor/MMBT4401LT1G/MMBT4401LT1GOSCT-ND/1139819 |
 | R1,R2,R3,R4,R5,R10,R12 | R_0805_HandSoldering | 7 | 1k ohm resistor | DigiKey | https://www.digikey.com/product-detail/en/yageo/RC0805JR-071KL/311-1.0KARCT-ND/731165 |
 | R6 | R_0805_HandSoldering | 1 | 330 ohm resistor | DigiKey | https://www.digikey.com/product-detail/en/stackpole-electronics-inc/RMCF0805JT330R/RMCF0805JT330RCT-ND/1942547 |
