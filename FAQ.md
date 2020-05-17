@@ -2,7 +2,15 @@
 
 ## Q: What PI models should I use?
 
-A: Raspberry PI 3, PI 3+ and PI Zero W are the only supported models.
+A: Raspberry PI 3, PI 3+ and PI Zero W and PI 4 are the only supported models.
+
+## Q: What do I need to install on the PI?
+
+A: Download the pre-made sd card image from jedimatt42.com
+
+## Q: Can I clone or move my SD card/image to a new PI? 
+
+A: YES! and it doesn't have to be the same kind, as long as it is any of the supported kind!
 
 ## Q: What is the config tool and how do I run it? 
 
