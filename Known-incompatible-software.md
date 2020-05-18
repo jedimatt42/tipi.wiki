@@ -15,4 +15,5 @@ They may be other compatibility issues besides sector IO. And we should catalog 
 | Disk Manager II | No | Only designed for TI Disk Memory System anyway. ( TI Floppy Disk Controller ) |
 | fb-Forth | Yes | TI-Forth block routines require disk image support. CAT routine requires sector io of FIAD |
 | TI Artist Plus | Yes | 'Index' or directory cataloging uses Sector IO. Working with files by name works fine. |
+| DM2K | Yes | Can browse directories and launch programs, but cannot manage files |
 
