@@ -64,3 +64,9 @@ For command 0x07 accept / no additional parameters. Accept will not block. It wi
 ```0x22 0x00 0x07```
 
 Note: close and unbind respond with a constant message of `0x255`, and that must be received, before more messages can be sent.
+
+## Examples
+
+Assembly language HTTP interaction: [Stuart Conner's TI-99/4A Pages](http://www.stuartconner.me.uk/ti/ti.htm)
+
+C(gcc) telnet client: [tipi/examples in Github](https://github.com/jedimatt42/tipi/tree/master/examples/telnet)
