@@ -10,17 +10,8 @@ We provide an SD-Card image that can be flashed to your own sd-card, with all of
 
 The INSTALL.md file in the source repository contains a guide for creating an sd-card image from scratch. NO NEED TO GO THERE.
 
-### Design
+## Advanced Setup
 
-The PI side of TIPI are several services written in python. 
+TIPICFG only provides simple wifi configuration. Renaming the PI's hostname, or setting wifi bandwidth locale information will require Raspbian (Raspberry PI Foundation's OS) configuration. 
 
-The following services run as the user 'tipi':
-
-* tipi.service - The PI side of the DSR.
-* tipiweb.service - The flask based Web-UI
-* tipiwatchdog.service - Monitors GPIO pin controlled by the TI-99/4A to trigger killing and restarting the tipi.service.
-
-The remaining service runs as 'root':
-
-* tipisuper.service - monitors special files that tipi.service and tipiweb.service may place in /tmp for special operations.
-
+See [Raspberry-PI-configuration](https://www.raspberrypi.org/documentation/configuration/)
