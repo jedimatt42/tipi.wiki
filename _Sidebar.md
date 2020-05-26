@@ -38,6 +38,7 @@ Details:
 * [Known-incompatible-software](/jedimatt42/tipi/wiki/Known-incompatible-software)
 * [crubase](/jedimatt42/tipi/wiki/crubase)
 * [Design](/jedimatt42/tipi/wiki/Design)
+* [Services](/jedimatt42/tipi/wiki/Services)
 * [TIPI-Protocol](/jedimatt42/tipi/wiki/TIPI-Protocol)
 * [Troubleshooting](/jedimatt42/tipi/wiki/Troubleshooting)
 * [Sideport-BOM](/jedimatt42/tipi/wiki/Sideport-BOM)
