@@ -5,9 +5,11 @@
 
 TIPI is a storage, network, and device solution expansion for the TI-99/4A home computer and as of 2019-03-29 the Myarc Geneve 9640 Family Computer.
 
-A sideport model is available requiring a Jedimatt42 style 32k adapter, or something with equivalent header connector.
+## Models:
 
-A Peripheral Expansion Box board is available, called TipiPEB. 
+* combined TIPI/32K model is available -> [https://github.com/jgparker/tipi/wiki](https://github.com/jgparker/tipi/wiki)
+* sideport model is available requiring a Jedimatt42 style 32k or SAMS adapter, or something with equivalent header connector.
+* Peripheral Expansion Box board is available, called TipiPEB. 
 
 # Getting Started (Start Here!!!)
 
