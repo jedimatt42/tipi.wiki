@@ -7,8 +7,8 @@ TIPI is a storage, network, and device solution expansion for the TI-99/4A home 
 
 ## Models:
 
-* combined TIPI/32K model is available -> [https://github.com/jgparker/tipi/wiki](https://github.com/jgparker/tipi/wiki)
-* sideport model is available requiring a Jedimatt42 style 32k or SAMS adapter, or something with equivalent header connector.
+* J-Data's combined TIPI/32K model is available -> [https://github.com/jgparker/tipi/wiki](https://github.com/jgparker/tipi/wiki)
+* sideport model is available requiring a Jedimatt42 style 32k adapter, or something with equivalent header connector such as the sideport SAMS memory adapter.
 * Peripheral Expansion Box board is available, called TipiPEB. 
 
 # Getting Started (Start Here!!!)
