@@ -6,10 +6,10 @@ The communication protocol is a multi-layer protocol. From highest to lowest we 
 * Shared Registers - the io-ports that messages are transmitted through.
 * Serial wire protocol - the signal pattern used by the PI to read or write to the io-ports.
 
-## Messaging
+## TIPI Messaging API
 
 In the TIPI Device Service Routine ROM there are 4 assembly functions for sending strings of bytes
-from CPU or VDP RAM to and from the Raspberry PI. These are in the source repository tipi-io.a99 and briefly described in [Raw Extensions](RawExtensions)
+from CPU or VDP RAM to and from the Raspberry PI. These briefly described in [Raw Extensions](RawExtensions)
 
 * recvmsg - copy data from PI to TI CPU RAM
 * sendmsg - copy data from TI CPU RAM to PI
@@ -20,7 +20,7 @@ The address of these are saved into a table in the ROM at a fixed location just 
 
 On the Raspberry PI side, the counterparts are implemented in [tipi/services/tipi/TipiMessage.py](https://github.com/jedimatt42/tipi/blob/master/services/tipi/TipiMessage.py)
 
-These routines hide the complexity of the asynchronous serial wire protocol. 
+This abstraction layer provides the routines necessary to hide the complexity of the asynchronous serial wire protocol. It allows for alternative implementations, such as a much faster parallel bus, to be implemented and retain software compatibility with existing TIPI based applications. 
 
 ## Shared Registers
 
