@@ -22,7 +22,7 @@ On the Raspberry PI side, the counterparts are implemented in [tipi/services/tip
 
 This abstraction layer provides the routines necessary to hide the complexity of the asynchronous serial wire protocol. It allows for alternative implementations, such as a much faster parallel bus, to be implemented and retain software compatibility with existing TIPI based applications. 
 
-**Application clients must not go below this layer to retain compatibility with the TIPI Messaging API and future TIPI compatible hardware both virtual(emulation) and physical**
+**Application clients must not go below the TIPI Messaging API layer to retain compatibility with the TIPI Messaging API and future TIPI compatible hardware both virtual(emulation) and physical**
 
 ## Shared Registers
 
