@@ -2,7 +2,7 @@
 
 The communication protocol is a multi-layer protocol. From highest to lowest we have:
 
-* Messaging - sending a string of bytes from the TI to the PI, and receiving a string of bytes as a response.
+* TIPI Messaging API - sending a string of bytes from the TI to the PI, and receiving a string of bytes as a response.
 * Shared Registers - the io-ports that messages are transmitted through.
 * Serial wire protocol - the signal pattern used by the PI to read or write to the io-ports.
 
@@ -21,6 +21,8 @@ The address of these are saved into a table in the ROM at a fixed location just 
 On the Raspberry PI side, the counterparts are implemented in [tipi/services/tipi/TipiMessage.py](https://github.com/jedimatt42/tipi/blob/master/services/tipi/TipiMessage.py)
 
 This abstraction layer provides the routines necessary to hide the complexity of the asynchronous serial wire protocol. It allows for alternative implementations, such as a much faster parallel bus, to be implemented and retain software compatibility with existing TIPI based applications. 
+
+**Application clients must not go below this layer to retain compatibility with the TIPI Messaging API and future TIPI compatible hardware both virtual(emulation) and physical**
 
 ## Shared Registers
 
