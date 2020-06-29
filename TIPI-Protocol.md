@@ -154,3 +154,15 @@ After that, R_DIN will contain the parity bit. It read, and checked for correctn
 ### Implementation
 
 The Python GPIO access libraries are too slow for add-hoc pin usage. The implementation of the serial IO mechanism is in a native library for Python [tipiports.c](https://github.com/jedimatt42/tipi/blob/master/services/libtipi/tipiports.c)
+
+## Connection to Emulation - Websocket Protocol
+
+It is now possible to connect the TIPI service to a TI emulator, such as [JS99er](https://js99er.net/), and run the TIPI SD card image in QEMU.  On the PI/QEMU side, the GPIO message system is replaced by a Websocket server that listens for connection from the emulator.  On the emulator side, the Websocket is used to transmit requests to the server, and simulates the shared registers in the memory mapped space for the TIPI DSR in emulation.  
+
+The websocket works at the TIPI Messaging API layer, with a few additions for synchronization.  Websocket binary frames are used to transmit the message string of bytes, one message per frame. The length of the message is included in the header of the binary frame.
+
+Websocket text frames are sent from the emulator side to the PI side:
+- "RESET" indicates the TI was reset, and the TIPI service should restart as well.
+- "SYNC" when TC=>F1 (TSRSET) indicates the websocket is ready to transmit/receive a message.  This should always be followed by a binary frame containing the message.
+- "MOUSE mask dx dy" sends the button mask and x,y movements of mouse when it is within the emulation canvas. The mask,dx,dy are in decimal, and are accumulated on the PI side until requested by the TI program.
+
