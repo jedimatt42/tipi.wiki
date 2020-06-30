@@ -15,6 +15,7 @@ Usage:
 * [Auto-mapping](/jedimatt42/tipi/wiki/Auto-mapping)
 * [File-name-rules](/jedimatt42/tipi/wiki/File-name-rules)
 * [Downloads](/jedimatt42/tipi/wiki/Downloads)
+* [emulation-installation](/jedimatt42/tipi/wiki/emulation-installation)
 
 Details:
 
