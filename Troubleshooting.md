@@ -1,3 +1,32 @@
+# Troubleshooting Upgrade
+
+Your TI-99/4A is old... it may lock up during upgrade or otherwise crash. Weather, and all that. 
+If the spinner in TIPICFG stops spinning, that does not mean the upgrade is complete. 
+
+ssh into the tipi, as user `tipi`
+
+```
+sudo tail -F /var/log/daemon.log
+```
+
+Watch that for a little bit... it may still be making progress. Typically you'll see log statements prefixed with the 'tipisuper' service name. This means it is still running. So just be patient. Typically the last thing you see is the tipiweb service reporting from `flask` that it is ready.
+
+If you think it is complete, try this command:
+
+```
+sudo systemctl status tipi*
+```
+
+You should see tipi.service, tipiweb.service, tipimon.service, and tipiwatchdog.service all running.
+
+If that is not the case, something went horribly wrong. You can attempt to recover by re-running the post-upgrade.sh script:
+
+```
+sudo /home/tipi/tipi/setup/post-upgrade.sh
+```
+
+This will cause it to reconfigure the dependencies for the python services, and restart them. If this still fails, you can report the issue here in github as an issue, reach out on the Atariage support thread, or backup your TI-99/4A files that are on the `tipi` share (also in `/home/tipi/tipi_disk` ) and start with a fresh SD card image from the jedimatt42.com downloads page.
+
 # Troubleshooting TIPI Hardware
 
 ## Prerequisites
