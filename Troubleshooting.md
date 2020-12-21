@@ -1,5 +1,16 @@
 # Troubleshooting Upgrade
 
+## Logs
+
+If the web interface is working, (http://tipi:9900) there is a logs section in the WEB-UI. Both the tipi.log and system daemon.log are available there.
+
+If not, ssh into the tipi, as user `tipi`, and there are 2 logs that typically matter:
+
+* /var/log/tipi/tipi.log
+* /var/log/daemon.log
+
+## Triage
+
 Your TI-99/4A is old... it may lock up during upgrade or otherwise crash. Weather, and all that. 
 If the spinner in TIPICFG stops spinning, that does not mean the upgrade is complete. 
 
