@@ -7,6 +7,7 @@ Generally, just manage this from TIPI.TIPICFG (CALL TIPI w/no args)
 
 ## Map Entries
 
+* DIR_SORT
 * DSK1_DIR
 * DSK2_DIR
 * DSK3_DIR
@@ -47,7 +48,7 @@ Updates are distributed to the TIPI services when the file is closed.
 To set a config variable in BASIC:
 
 ```
-10 OPEN #1:"PI.CONFIG", DISPLAY, VARIABLE 80, OUTPUT
+10 OPEN #1:"PI.CONFIG", OUTPUT
 20 PRINT #1:"URI1=http://www.cwfk.net/4afiles"
 30 CLOSE #1
 ```
@@ -56,7 +57,7 @@ To read you cannot just read a single entry, you have to iterate across all the 
 Here is an example that prints the configuration:
 
 ```
-10 OPEN #1:"PI.CONFIG", DISPLAY, VARIABLE 80, INPUT
+10 OPEN #1:"PI.CONFIG", INPUT
 20 INPUT #1:A$
 30 PRINT A$
 40 GOTO 20
@@ -65,7 +66,7 @@ Here is an example that prints the configuration:
 ## Timezone setting
 
 ```
-10 OPEN #1:"PI.CONFIG", DISPLAY, VARIABLE 80, OUTPUT
+10 OPEN #1:"PI.CONFIG", OUTPUT
 20 INPUT "Enter timezone to set:":TZ$
 30 PRINT #1:"TZ="&TZ$
 40 CLOSE #1
@@ -74,4 +75,18 @@ Here is an example that prints the configuration:
 For a list of timezone values see: [timezones](timezones)
 
 Note: the values are case sensitive. 
+
+## Directory Sorting
+
+You can control how directories are included in the CATALOG file for TIPI devices. Up until December 2020, TIPI defaulted to returning directories and files are mixed together, sorted in alphabetical order. As of now, the default is to list the directories in alphabetical order first, then list the files in alphabetical order. 
+
+This can be controlled by the user using the `DIR_SORT` entry. You may change it from `FIRST` to either `MIXED` or `LAST`.
+
+And example of changing it back to MIXED:
+
+```
+10 OPEN #1:"PI.CONFIG", OUTPUT
+20 PRINT #1:"DIR_SORT=MIXED"
+30 CLOSE #1
+```
 
