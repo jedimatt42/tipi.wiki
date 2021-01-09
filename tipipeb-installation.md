@@ -39,7 +39,7 @@ based on the raspbian image, with the TIPI services
 pre-installed, along with optimized use of ramdisk to extend 
 SD card life. 
 
-The SD Card Image is on my [Downloads](http://ti994a.cwfk.net/Downloads.html) 
+The SD Card Image is on my [Downloads](https://jedimatt42.com/downloads.html) 
 page in the TIPI section.
 
 Flash the SD Card Image to a 2GB or greater micro-sd card. 
