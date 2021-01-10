@@ -111,7 +111,7 @@ or 'S' again and re-enter the value.
 
 Once you have what you want on the screen, you can press 'W' and the configuration 
 will be written. The Raspberry PI will reboot. Reading will block until the TIPI services are all back up 
-and running. When it is done, you should see an IP address. 
+and running. Wait a little bit, 10 seconds or so, then press 'R' to re-read the status. When it is done, you should see an IP address. 
 
 'Q' exits without saving any changes.
 
