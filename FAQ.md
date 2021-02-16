@@ -46,7 +46,7 @@ A: Normally, if there is an update it shows up in TIPICFG , then you press 'U', 
 
 ## Q: Is TIPI's CLOCK compatible with X?
 
-A: Nope... just a proof of concept.
+A: The device PI.CLOCK can be read with LVL3 IO the same way the Corcomp CLOCK device can. You can not write to it. The RTC is not memory mapped.
 
 ## Q: The TI is looking for a file name GAME/S but I get an error. What should I do?
 
