@@ -7,7 +7,7 @@ have to have additional Assembly language DSR ROM support.
 
 They can be extended through the existing messaging interface.
 
-There are currently 3 such extensions:
+There are currently 4 such extensions:
 
 | Type | Extension         | Description                            |
 | ---- | ----              | ----                                   | 
@@ -27,6 +27,17 @@ And the TI assembly routines are in the DSR ROM and indexed at well known locati
 	DATA	vsendmsg	; MOV @>4016,R3   BL *R3   to invoke sendmsg. 
 	DATA	>0000
 ```
+
+## Prerequisite
+
+The code for these routines is in the DSR. A program will have to find the crubase by performing a name search for the DSR 'TIPI'.
+One the crubase is found, set CRU bit 0 of that CRUBASE to bank the ROM into the system DSR address space.
+
+Then you can perform your call to the routine. 
+
+The DSR ROM should be banked out of the system DSR address space by clearing CRU bit 0, when not in use. 
+Only one device ( DSR ROM, memory mapper, etc ) may be banked in at a time. A DSRLNK assumes nothing is 
+banked in prior to execution, so disk IO won't work correctly if this is not unbanked before hand.
 
 ## sendmsg
 
