@@ -58,6 +58,10 @@ Register usage:
     R1 - cpu address of buffer
     Destroys R0 - R4
 
+At this level of API, the length of the receive buffer is unspecified. There must be a contract between 
+your client and the particular extension. For instance the required buffer for a mouse read is fixed, 
+but for TCP the TCP extension allows setting a buffer limit.
+
 Note: `vrecvmsg` functions the same as `recvmsg` except the buffer address is in VDP RAM.
 
 ```
