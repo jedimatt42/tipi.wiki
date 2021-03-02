@@ -14,6 +14,7 @@ There are currently 3 such extensions:
 | 0x20 | Mouse             | Read usb mouse data                    |
 | 0x21 | Network Variables | High level data sharing for myti99.com |
 | 0x22 | TCP               | Client socket connections              |
+| 0x23 | UDP               | Client UDP socket connections          |
 
 To aid in this, the python side of reading and writing messages is encapsulated in TipiMessage.py.
 And the TI assembly routines are in the DSR ROM and indexed at well known locations in the ROM:
@@ -27,8 +28,44 @@ And the TI assembly routines are in the DSR ROM and indexed at well known locati
 	DATA	>0000
 ```
 
-To access these routines, see examples/telnet/tipi_msg.c
+## sendmsg
 
-TODO - break this down.
+Send a message to the RPi - Sends a word containing the length of message, then the bytes of the message.
 
+Register usage:
+    R0 - contains length of message. Result is 0 if all bytes sent.
+    R1 - cpu address of bytes to send.
+    Destroys R2, R3, and potentially the first and last word of bytes to send.
+
+Note: `vsendmsg` functions the same as `sendmsg` except the buffer address is in VDP RAM.
+
+```
+MSG	DATA	>0102 >0304 >0500
+...
+        LI	R0,5         ; set R0 to length of message data
+        LI      R1,MSG       ; set R1 to CPU address of message data
+        MOV     @>4012,R3    ; load address of sendmsg routine
+        BL      *R3          ; call sendmsg.
+...        
+```
+
+## recvmsg
+
+Request a message from the RPi - expects the PI to send a word containing the length of the message followed by the payload.
+
+Register usage:
+    R0 - Set to number of bytes loaded into buffer upon completion
+    R1 - cpu address of buffer
+    Destroys R0 - R4
+
+Note: `vrecvmsg` functions the same as `recvmsg` except the buffer address is in VDP RAM.
+
+```
+BUF	BSS	20
+...
+        LI      R1,BUF       ; set R1 to CPU address of receive buffer
+        MOV     @>4010,R3    ; load address of recvmsg routine
+        BL      *R3          ; call recmsg.
+                             ; R0 is now length of received data
+```
 
