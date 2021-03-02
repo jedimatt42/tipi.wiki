@@ -1,24 +1,29 @@
 # PI.CONFIG special file
 
-A map of configuration values that can be written from the TI-99/4A as a DISPLAY VARIABLE 254 file.
+A map of configuration values that can be read and written from the TI-99/4A as a DISPLAY VARIABLE 80 file.
 
 Generally, just manage this from TIPI.TIPICFG (CALL TIPI w/no args)
 
+However URI mappings are intended for programatic use to circumvent 256 character URL limitations.
 
-## Map Entries
 
+## Default Map Keys
+
+* AUTO
 * DIR_SORT
 * DSK1_DIR
 * DSK2_DIR
 * DSK3_DIR
 * DSK4_DIR
+* MOUSE_SCALE
+* SECTOR_COUNT
+* TIPI_NAME
+* TZ
 * URI1
 * URI2
 * URI3
-* WPA_SSID
-* WPA_PSK
-* TIPI_NAME
-* TZ
+* WIFI_SSID
+* WIFI_PSK
 
 ## Floppy PATH aliasing
 
