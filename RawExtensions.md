@@ -31,13 +31,15 @@ And the TI assembly routines are in the DSR ROM and indexed at well known locati
 ## Prerequisite
 
 The code for these routines is in the DSR. A program will have to find the crubase by performing a name search for the DSR 'TIPI'.
-One the crubase is found, set CRU bit 0 of that CRUBASE to bank the ROM into the system DSR address space.
+Once the crubase is found, set CRU bit 0 of that CRUBASE to bank the ROM into the system DSR address space.
 
 Then you can perform your call to the routine. 
 
 The DSR ROM should be banked out of the system DSR address space by clearing CRU bit 0, when not in use. 
 Only one device ( DSR ROM, memory mapper, etc ) may be banked in at a time. A DSRLNK assumes nothing is 
 banked in prior to execution, so disk IO won't work correctly if this is not unbanked before hand.
+
+Practical example code is available in the [TI Artist TIPI mouse driver](https://github.com/jedimatt42/tipi/blob/885717d723da04e04eaacaa1ddde7b913f2ecbb2/examples/tiartist/tipim.a99#L169)
 
 ## sendmsg
 
