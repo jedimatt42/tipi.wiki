@@ -15,9 +15,9 @@ However URI mappings are intended for programatic use to circumvent 256 characte
 * DSK2_DIR
 * DSK3_DIR
 * DSK4_DIR
-* MOUSE_SCALE
+* MOUSE_SCALE (deprecated)
 * SECTOR_COUNT
-* TIPI_NAME
+* TIPI_NAME (deprecated)
 * TZ
 * URI1
 * URI2
@@ -94,4 +94,25 @@ And example of changing it back to MIXED:
 20 PRINT #1:"DIR_SORT=MIXED"
 30 CLOSE #1
 ```
+
+## Sector Count
+
+The default value is 1440, but can be changed if you need to simulate a smaller or larger disk drives behavior. Write `SECTOR_COUNT=720` and your catalog volume descriptions will report based on the new value.
+
+## Mouse Scale (deprecated)
+
+`MOUSE_SCALE` is no longer used.
+
+## TIPI_NAME (deprecated)
+
+Not used.
+
+## WIFI_SSID
+
+The name of the wifi network you want to connect to. Changes to this will reboot the Raspberry PI on close.
+
+## WIFI_PSK
+
+The pre-shared-key or wifi password of the network you want to connect to. Changes to this will reboot the Raspbery PI on close.
+
 
