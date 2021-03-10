@@ -5,6 +5,7 @@ Usage:
 * [Why-TIPI](/jedimatt42/tipi/wiki/Why-TIPI)
 * [tipi-installation](/jedimatt42/tipi/wiki/tipi-installation)
 * [tipipeb-installation](/jedimatt42/tipi/wiki/tipipeb-installation)
+* [safe-shutdown](/jedimatt42/tipi/wiki/safe-shutdown)
 * [TIPI-to-PI-Wiring](/jedimatt42/tipi/wiki/TIPI-to-PI-Wiring)
 * [Which-PI](/jedimatt42/tipi/wiki/Which-PI)
 * [TIFILES](/jedimatt42/tipi/wiki/TIFILES)
