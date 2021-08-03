@@ -17,6 +17,7 @@ Usage:
 * [File-name-rules](/jedimatt42/tipi/wiki/File-name-rules)
 * [Downloads](/jedimatt42/tipi/wiki/Downloads)
 * [emulation-installation](/jedimatt42/tipi/wiki/emulation-installation)
+* [Cloud Storage](/jedimatt42/tipi/wiki/Cloud)
 
 Details:
 
