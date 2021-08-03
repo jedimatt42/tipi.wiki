@@ -56,7 +56,7 @@ Where `webdav.yourserver.net` is the hostname of your NextCloud or other webdav 
 Make the substitutions necessary for your own server. It should have a new line that looks like:
 
 ```
-https://webdav.yourserver.net/remote.php/dav/files/username/TIPI4A /home/tipi/tipi_disk/CLOUD davfs user,rw,noauto 0 0
+https://webdav.yourserver.net/remote.php/dav/files/username/TIPI4A /home/tipi/tipi_disk/CLOUD davfs user,rw,auto,_netdev 0 0
 ```
 
 Grant the `tipi` user access to use the webdav filesystem:
@@ -73,7 +73,19 @@ mount /home/tipi/tipi_disk/CLOUD
 
 You should now be able to see files you save in `TIPI.CLOUD.` from your cloud storage interface.
 
-If the mount prompted for credentials, then you have mistyped the mount path in the secrets file and/or the /etc/fstab. If it works, and required no interaction, then you can now edit the /etc/fstab and change the `noauto` in our davfs line to `auto` so that it connects automatically on reboot.
+If the mount prompted for credentials, then you have mistyped the mount path in the secrets file and/or the /etc/fstab. 
+
+Now to mount on startup, edit `/etc/rc.local`
+
+```bash
+sudo vi /etc/rc.local
+```
+
+before the `exit 0` line, insert a line that reads:
+
+```bash
+su - tipi -c "mount /home/tipi/tipi_disk/CLOUD"
+```
 
 ## Google Drive
 
