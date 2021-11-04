@@ -6,10 +6,13 @@ TIPI is designed to work with the following model of Raspberry PI:
 * PI 3 B (used to work, probably still does)
 * PI Zero 2W (I use this only when an issue is reported)
 * PI Zero W (I use this only when an issue is reported)
-* PI 3 A (I use this only when an issue is reported)
 * PI 4 B (I use this only when an issue is reported)
 
 No other models of PI are supported by me. I can't test all models of PI past and future. 
+
+No longer supported (but probably still works):
+
+* PI 3 A (~~I have this around for testing~~ mine died, so I can't test it anymore)
 
 The interactions with Raspbian OS and the TIPI services for configuring from your TI console, are known to be insufficient on older models. 
 
