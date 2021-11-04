@@ -24,13 +24,25 @@ There is some community driven support for the Myarc Geneve 9640 Family Computer
 
 [Source code](https://github.com/jedimatt42/tipi) - Jump in! Or just browse to understand.
 
+[Atariage Development Thread](https://atariage.com/forums/topic/265136-tipi-ti-994a-to-raspberry-pi-interface-development/)
+
+## Support
+
+It is unlikely that I built your hardware. If you suspect hardware issues, reaching out to the supplier directly or use the official support thread I created on Atariage:
+
 [Atariage Support Thread](https://atariage.com/forums/topic/277635-tipi-usage-and-support/)
 
-[Atariage Development Thread](https://atariage.com/forums/topic/265136-tipi-ti-994a-to-raspberry-pi-interface-development/)
+Most of the hardware vendors monitor this thread, along with other users, and myself who can help with troubleshooting advice. 
+
+For software support - the TIPI DSR, Raspberry PI software, update, and configuration tools, I ask that you reach out to that Atariage support thread above. 
 
 ## Where to buy
 
-Buy assembled at [ArcadeShopper](https://www.arcadeshopper.com/wp/)
+If you think maintenance of the TIPI software is a worthwhile endeaver, consider voting with your dollars at: [ko-fi.com/jedimatt42](https://ko-fi.com/jedimatt42)
+
+I participated in the hand crafting of maybe the first 60 pieces to recover material investments during development. After that, since about 2018, I haven't participated in the manufacturing and supply other than volunteering to troubleshoot and repair poorly made boards as a favor to ArcadeShopper and the community. 
+
+Buy assembled hardware and kits at [ArcadeShopper](https://www.arcadeshopper.com/wp/)
 
 You must still provide your own Raspberry PI 3/3+ or Zero W, micro-sd card, and 2.5amp or greater power supply to the Raspberry PI.
 
