@@ -10,6 +10,7 @@ Usage:
 * [Which-PI](/jedimatt42/tipi/wiki/Which-PI)
 * [TIFILES](/jedimatt42/tipi/wiki/TIFILES)
 * [Raspberry-PI-configuration](/jedimatt42/tipi/wiki/Raspberry-PI-configuration)
+* [Backup-Restore](/jedimatt42/tipi/wiki/Backup-Restore)
 * [FAQ](/jedimatt42/tipi/wiki/FAQ)
 * [TIPICFG](/jedimatt42/tipi/wiki/TIPICFG)
 * [BASIC-CALLs](/jedimatt42/tipi/wiki/BASIC-CALLs)
