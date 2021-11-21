@@ -7,7 +7,7 @@ TIPI's Raspberry PI. Copy the contents of these shares to another device (like y
 and then to restore them, copy them back to the respective shares on after flashing a 
 fresh SD card image, and configuring your TIPI for network access.
 
-## (unreleased, still in testing) WebUI
+## (since v2.28) WebUI
 
 In the Tools menu of the `http://tipi.local:9900/` web-ui you can navigate to the
 `Backup & Restore` page. 
@@ -25,7 +25,7 @@ The button will remain disabled while restore is in progress.
 
 Restoring will add and replace files, but it will not remove files.
 
-### (unreleased, still in testing) Restoring from first boot
+### Restoring from first boot
 
 This mode of Restore presumes you have established network access to the PI after flashing the SD Image. 
 There is however another mode of restore, provided your backup fits in the 100Meg headroom you have on
