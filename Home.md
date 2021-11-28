@@ -3,6 +3,8 @@
 
 ## What is TIPI?
 
+> TIPI is to TI disks drives as 'simile' is to 'facsimile'
+
 TIPI is a storage, network, and device solution expansion for the TI-99/4A home computer. 
 
 There is some community driven support for the Myarc Geneve 9640 Family Computer. I do not own one, and so my ability and interest in contributing is limited.
