@@ -4,7 +4,7 @@ To share the TIFILES between multiple TIPIs in your home network, you will need 
 
 ## Setting up automatic mount of network share
 
-We only have to configure the PI that will the source filesystem. In the example, the PI connected to my primary TI-99/4A with the files I want to share has the hostname `tipi4a`. In the examples below, it is referred to as `tipi4a.local`.
+We only have to configure the PI that will the source filesystem. In the example, the PI connected to my primary TI-99/4A with the files I want to share has the hostname `tipi4a`. In the examples below, it is referred to as `tipi4a.local`. You can change the hostname of a PI with `raspi-config`.
 
 The mount of a network share requires credentials or the mount process will stall. Create the credentials file as `/home/tipi/.smb` with the following contents:
 
