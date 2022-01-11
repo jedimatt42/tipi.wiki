@@ -29,9 +29,7 @@ Configure the system to mount the network share overtop the local filesystem. Ad
 
 Alternatively, if you prefer to add the remote filesystem as a sub-directory within you might create the target directory such as:
 
-```bash
-mkdir /home/tipi/tipi_disk/TIPI4A
-```
+`mkdir /home/tipi/tipi_disk/TIPI4A`
 
 And then use that as the destination folder in the `/etc/fstab` mount information such as:
 
@@ -50,6 +48,8 @@ or, if you went with the subdirectory approach:
 `sudo mount /home/tipi/tipi_disk/TIPI4A`
 
 Now you should be able to see all of the files and directories from the source TIPI on this second TIPI. 
+
+`ls /home/tipi/tipi_disk`
 
 ## Reboot
 
