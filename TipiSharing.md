@@ -8,7 +8,7 @@ We only have to configure the PI that will mount the source filesystem. In the e
 
 Mounting a network share requires credentials (or the mount process will stall). Create the credentials file as `/home/tipi/tipisharing.smb` with the following contents (if you have changed the tipi user password on the PI that is acting as the server, then you should use that password here as well):
 
-`nano ~/tipisharing.smb`
+`nano /home/tipi/tipisharing.smb`
 
 ```
 user=tipi
