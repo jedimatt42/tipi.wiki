@@ -16,4 +16,5 @@ They may be other compatibility issues besides sector IO. And we should catalog 
 | fb-Forth | Yes | TI-Forth block routines require disk image support. CAT routine requires sector io of FIAD |
 | TI Artist Plus | Yes | 'Index' or directory cataloging uses Sector IO. Working with files by name works fine. |
 | DM2K | Yes | Can browse directories and launch programs on TIPI. devicename, but cannot manage files. Use DSK0. or mapped drives for file management |
+| Diskassembler (MDOS) | No | uses direct-input to read from file that hasn't been closed/written to filesystem yet, issue filed, it is fixable |
 
