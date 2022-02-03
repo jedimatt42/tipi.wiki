@@ -7,7 +7,7 @@ have to have additional Assembly language DSR ROM support.
 
 They can be extended through the existing messaging interface.
 
-There are currently 4 such extensions:
+There are currently 6 such extensions:
 
 | Type | Extension         | Description                            |
 | ---- | ----              | ----                                   | 
@@ -15,6 +15,8 @@ There are currently 4 such extensions:
 | 0x21 | Network Variables | High level data sharing for myti99.com |
 | 0x22 | TCP               | Client socket connections              |
 | 0x23 | UDP               | Client UDP socket connections          |
+| 0x24 | TLS               | Client TLS socket connections          |
+| 0x25 | LOG               | Add message to /var/log/tipi/tipi.log  |
 
 To aid in this, the python side of reading and writing messages is encapsulated in TipiMessage.py.
 And the TI assembly routines are in the DSR ROM and indexed at well known locations in the ROM:
