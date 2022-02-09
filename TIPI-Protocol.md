@@ -101,7 +101,7 @@ Only the PI operates the serial interface. The TI sees all ports as memory mappe
 
 Data interchange occurs over a serial communication model at the Raspberry PI's 3v logic level.
 
-The CPLD and Raspberry PI are wired together with no intermediate curcuits or buffers. Each device implements internal pull-up resisters on their cooresponding input pins. 
+The CPLD and Raspberry PI are wired together with no intermediate circuits or buffers. Each device implements internal pull-up resisters on their corresponding input pins. 
 
 The wiring uses the following pin assignments on the TIPI's rear PI port:
 
