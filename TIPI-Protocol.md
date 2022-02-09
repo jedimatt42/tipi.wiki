@@ -71,7 +71,7 @@ To send a subsequent byte, the TI sets TD to the value, and then it toggles the 
 
 Reading a byte from the PI into the TI is also driven by the TI in the same fashion, except bit 3 is also set to indicate a read operation. 
 
-The TI writes then read byte command (>06) to TC. It then polls the RC register for the same value.
+The TI writes the read byte command (>06) to TC. It then polls the RC register for the same value.
 
 The PI has been polling TC, it sees the expected read byte command. The PI then sets RD with the value to transmit to the TI, and echos what was read in TC back in RC as an ACK.
 
@@ -91,7 +91,7 @@ Typical messaging is then performed with the following sequence:
 4. TSWB - repeat for each actual byte in message
 5. TSRB - MSB of len of message
 6. TSRB - LSB of len of message
-7. TSRB - repeat fro each expected byte
+7. TSRB - repeat for each expected byte
 
 The DISK IO routines in the DSR ROM will often take liberties with how response data is fed back to ease the assembly programming, such as reading discrete pieces of the response into different memory buffers to reduce copying.
 
