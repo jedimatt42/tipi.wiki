@@ -9,7 +9,7 @@ TI to Raspberry PI adapter (TIPI) provides the following architectural features:
 ## CRU Addressing
 
 The TI-99/4A use TMS9900 CRU to control when peripherals are mapped into the
-primary CPU memory map. CRU addresses are completely orthoginal to the CPU memory 
+primary CPU memory map. CRU addresses are completely orthogonal to the CPU memory 
 addressing. They are effectively 4096 single bit ports. 
 
 TIPI supports CRU address base >1000 thru >1F00. The second nibble of the 
