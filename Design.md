@@ -103,7 +103,7 @@ controlled by CRU bit offset 3.
 | >5FFF         | TD       |
 
 Notice the DSR rom is cut short by 4 words. The IO is mapped to the top end of the 
-DSR ROM address range, so that it is not likely to interfer with the ROM code.
+DSR ROM address range, so that it is not likely to interfere with the ROM code.
 Care must be taken to not fill the ROM with required data in the top 4 words, or
 the data will not be accesssible.
 
