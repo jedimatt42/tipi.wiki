@@ -153,7 +153,7 @@ After that, R_DIN will contain the parity bit. It read, and checked for correctn
 
 ### Implementation
 
-The Python GPIO access libraries are too slow for add-hoc pin usage. The implementation of the serial IO mechanism is in a native library for Python [tipiports.c](https://github.com/jedimatt42/tipi/blob/master/services/libtipi/tipiports.c)
+The Python GPIO access libraries are too slow for ad-hoc pin usage. The implementation of the serial IO mechanism is in a native library for Python [tipiports.c](https://github.com/jedimatt42/tipi/blob/master/services/libtipi/tipiports.c)
 
 ## Connection to Emulation - Websocket Protocol
 
