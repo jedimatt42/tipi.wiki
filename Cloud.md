@@ -9,7 +9,7 @@ by installing synchronization software or one or more network filesystems.
 I personally use nextcloud as my private-cloud solution. Nextcloud provides Webdav protocol 
 support. This makes it easy to add to my TIPI filesystem.
 
-login to the raspbarry pi as user `tipi` and install the davfs2 package:
+login to the raspberry pi as user `tipi` and install the davfs2 package:
 
 ```bash
 sudo apt-get install davfs2
