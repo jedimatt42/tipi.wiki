@@ -157,7 +157,7 @@ DSK1-3 can be mapped.  If the mapping does not exist then the DSR will pass cont
 to the next peripheral. The mapping is maintained in the PI.CONFIG special file, 
 so that it can be set by software on the 4A.
 
-DSK.xxxxxxx. will search the directories immediatly under TIPI as though they are
+DSK.xxxxxxx. will search the directories immediately under TIPI as though they are
 the TIFDC disk volume names. If no matching directory is found, then the DSR will 
 pass control to the next peripheral.
 
@@ -176,7 +176,7 @@ allows the routine to decide to 'pass' on handling it, and cascade to other
 peripherals. Since we are mapping DSK1-3, we'll use the same level 2 routine names
 that the TIFDC uses. Use these for "TIPI.", "DSK0." and "DSK4." as well.
 
-This pattern was extended by to include directory support.
+This pattern was extended to include directory support.
 
 For a good description of Level 2 IO, see [Fred Kaal's Documentation](www.ti99-geek.nl/Doc/level2subprograms.html)
 
