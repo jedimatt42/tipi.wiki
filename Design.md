@@ -159,7 +159,7 @@ so that it can be set by software on the 4A.
 
 DSK.xxxxxxx. will search the directories immediatly under TIPI as though they are
 the TIFDC disk volume names. If no matching directory is found, then the DSR will 
-pass control to the next periphal.
+pass control to the next peripheral.
 
 TP. is the root device for special files only accessible with level 3 IO. Such as
 TP.DSKMAP for managing legacy drive links.
