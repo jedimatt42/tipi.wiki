@@ -54,3 +54,5 @@ Details:
 * [Sideport-BOM](/jedimatt42/tipi/wiki/Sideport-BOM)
 * [TipiPEB-BOM](/jedimatt42/tipi/wiki/TipiPEB-BOM)
 * [CPLD-Programming-With-PI](CPLD-Programming-With-PI)
+
+[Contributing](CONTRIBUTING)
