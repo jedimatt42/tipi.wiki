@@ -7,7 +7,7 @@ Generally, just manage this from TIPI.TIPICFG (CALL TIPI w/no args)
 However URI mappings are intended for programatic use to circumvent 256 character URL limitations.
 
 
-## Default Map Keys
+### Default Map Keys
 
 * AUTO
 * DIR_SORT
@@ -25,6 +25,10 @@ However URI mappings are intended for programatic use to circumvent 256 characte
 * WIFI_SSID
 * WIFI_PSK
 * EAGER_WRITE
+
+### Not present by default
+
+* TIPI_SIG_DELAY
 
 ## Floppy PATH aliasing
 
@@ -117,6 +121,22 @@ The default value is 1440, but can be changed if you need to simulate a smaller 
 ## TIPI_NAME (deprecated)
 
 Not used.
+
+## TIPI_SIG_DELAY
+
+This setting can be changed to potentially improve performance and reliability. Higher number will be more reliable. Lower number will be faster.
+
+The delay iterations between sending data and sending latch signal between the PI and the hardware.. For normal TIPI peb and sideport boards this has been tuned to what works for each Raspberry PI model. However now with the MiSTer implementation, some of that tuning does not work. 
+
+For a Raspberry PI Zero W, on MiSTer there are reports that a value of 100 works.
+
+```
+TIPI_SIG_DELAY=100
+```
+
+For the Raspberry PI Zero 2W, there hasn't been any tuning, so it should be falling back to 200. However that is likely slower than necessary. 
+
+This can be written with TI BASIC along with any other of these settings. However if you are having reliability issues that may not work. This is backed by the data file `/home/tipi/tipi.config` on the PI. It is plain text, you can edit it, and it will take effect if you revisit the 4A title screen.
 
 ## WIFI_SSID
 
