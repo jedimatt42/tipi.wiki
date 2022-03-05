@@ -53,6 +53,21 @@ TIPI Connection to PI looks like:
 |   7  | 37 |   | 38 | 8    |
 |   9  | 39 |   | 40 | 10   |
 
+PI PIN vs GPIO Numbering:
+
+| Pin | GPIO |
+| --- | ---- |
+| 31  | 6    |
+| 32  | 12   |
+| 33  | 13   |
+| 34  | GND  |
+| 35  | 19   |
+| 36  | 16   |
+| 37  | 26   |
+| 38  | 20   |
+| 39  | GND  |
+| 40  | 21   |
+
 
 **Warning: connecting the cables to the +5V pins, 2 & 4, of the Raspberry PI will result in destroying the CPLD on the TIPI board.**
 

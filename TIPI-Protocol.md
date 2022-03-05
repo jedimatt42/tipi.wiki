@@ -107,18 +107,18 @@ The wiring uses the following pin assignments on the TIPI's rear PI port:
 
 The pin functions are as followings:
 
-| TIPI Pin | PI Pin | Description                        |
-| -------- | ------ | ---------------------------------- |
-|        1 |        | R_CLK serial latch clock           |
-|        2 |        | TEST_1P                            |
-|        3 |        | R_RT latch select Rpi vs TI        |
-|        4 |        | GND                                |
-|        5 |        | R_LE latch enable                  |
-|        6 |        | R_DOUT latch serial data output    |
-|        7 |        | R_RESET TIPI Service Reset         |
-|        8 |        | R_DIN latch serial data input      |
-|        9 |        | GND                                |
-|       10 |        | R_DC latch select Data vs Control  |
+| TIPI Pin | PI Pin | GPIO # | Description                        |
+| -------- | ------ | ------ | ---------------------------------- |
+|        1 |     31 |      6 | R_CLK serial latch clock           |
+|        2 |     32 |     12 | TEST_1P                            |
+|        3 |     33 |     13 | R_RT latch select Rpi vs TI        |
+|        4 |     34 |    GND | GND                                |
+|        5 |     35 |     19 | R_LE latch enable                  |
+|        6 |     36 |     16 | R_DOUT latch serial data output    |
+|        7 |     37 |     26 | R_RESET TIPI Service Reset         |
+|        8 |     38 |     20 | R_DIN latch serial data input      |
+|        9 |     39 |    GND | GND                                |
+|       10 |     40 |     21 | R_DC latch select Data vs Control  |
 
 See [TIPI-to-PI-Wiring](TIPI-to-PI-Wiring) for assignments to Raspberry PI
 
