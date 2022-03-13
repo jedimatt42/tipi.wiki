@@ -25,6 +25,7 @@ However URI mappings are intended for programatic use to circumvent 256 characte
 * WIFI_SSID
 * WIFI_PSK
 * EAGER_WRITE
+* HOST_EOL
 
 ### Not present by default
 
@@ -109,6 +110,29 @@ Normally TIPI does not write record files on when OPEN, or WRITE PAB opcodes are
 20 PRINT #1:"EAGER_WRITE=on"
 30 CLOSE #1
 ```
+
+## Host End Of Line
+
+When using the `?W.` file path modifier, DISPLAY format files are written without a TIFILES header, and each record is written as a line.
+By default the end-of-line is MS Windows style CRLF. 
+
+To set this to Unix/Linux style end-of-line, set the PI.CONFIG HOST_EOL key to the string 'LF'. Case matters.
+
+```
+10 OPEN #1:"PI.CONFIG", OUTPUT
+20 PRINT #1:"HOST_EOL=LF"
+30 CLOSE #1
+```
+
+To set it back to Windows style, set the value to 'CRLF'. Case matters.
+
+```
+10 OPEN #1:"PI.CONFIG", OUTPUT
+20 PRINT #1:"HOST_EOL=CRLF"
+30 CLOSE #1
+```
+
+Only `CRLF` and `LF` are valid values. Invalid values will behave as though it is set to `CRLF`.
 
 ## Sector Count
 
