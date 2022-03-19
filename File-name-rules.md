@@ -12,7 +12,7 @@ TI-99/4A in a consistent and enabling manner.
 * Device, directory, and file names are case-sensitive.
 * '/' and '\\' are mapped to '.' on the host file system.
 
-The name of the TIFILES file on the host filesystem is used by TIPI. Any embedded hostname is ignored. This allows renaming files from your adjacent PC without repercussions or special tools.
+The name of the TIFILES file on the host filesystem is used by TIPI. Any embedded filename is ignored. This allows renaming files from your adjacent PC without repercussions or special tools.
 
 Unix supports pretty much any filesystem character, except the slashes. If you have a file that needs to be named with a slash or backslash, then on the host filesystem name it with a '.' period. When the file is listed, the '.' will be translated back to a '/'. However, when requesting a file by name from the TI, the backslash will be converted to a '.' and be found.
 
