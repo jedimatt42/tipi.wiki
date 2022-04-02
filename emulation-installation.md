@@ -28,7 +28,7 @@ TIPI is not an emulation of TI-99/4A hardware. It is a unique and independent im
 
 Run the emulation with the latest TIPI hardware sdimage.
 
-1. Enable emulation mode, by running `/home/tipi/emulation/emu_config.sh` and responding to the prompts
+1. Enable emulation mode, by running `/home/tipi/tipi/emulation/emu_config.sh` and responding to the prompts
 
 2. Edit the `/etc/fstab` and delete the 3 TMPFS entries. The QEMU configuration does not have enough RAM for so much TMPFS usage.
 
