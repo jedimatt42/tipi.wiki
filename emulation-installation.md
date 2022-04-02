@@ -12,4 +12,9 @@ file into a linux QEMU command line. It is a simple script just capturing the re
 
 Detailed instructions are included in the bundle `README.txt`.
 
-For further details on how emulation works, see the [TIPI-Protocol](TIPI-Protocol)
+Notes: 
+- The bundle hasn't been updated in a while. 
+- The TIPI services inside the bundle should be upgraded using CALL TIPI the same as real hardware
+- Latest [github emulation/README.md](https://github.com/jedimatt42/tipi/blob/main/emulation/README.md) details use on real Raspberry PI
+
+For behind the scenes details on how emulators connect to RIPI, see the [TIPI-Protocol](TIPI-Protocol)
