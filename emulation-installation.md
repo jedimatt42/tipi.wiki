@@ -53,6 +53,8 @@ In most cases you'll answer 'y' YES to enable emulation websockt, 'n' NO to NFS,
 
 You should leave the tmpfs and other services as they are for a normal PI setup.
 
+The tipi service needs to be restarted... either reboot or run `sudo systemctl restart tipi.service`
+
 Notes: 
 - The bundle hasn't been updated in a while. 
 - The TIPI services inside the bundle should be upgraded using CALL TIPI the same as real hardware
