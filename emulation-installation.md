@@ -1,5 +1,13 @@
 # Emulation Installation
 
+There are 2 tiers of emulation possible - TI emulators that support TIPI, and those can either connect to a real PI or an emulated PI. 
+
+Js99er and MAME can both now connect to a real PI or an emulated PI.
+
+Note: Classic99 enables some TIPI features natively without a PI, primarily TCP sockets.
+
+## Emulating the PI
+
 A bundle with all the files you require is available at [jedimatt42.com/downloads](https://www.jedimatt42.com/downloads.html)
 
 This includes a pre-configured raspbian sd-card image to use as a raw drive file with QEMU.
@@ -15,6 +23,11 @@ Detailed instructions are included in the bundle `README.txt`.
 Notes: 
 - The bundle hasn't been updated in a while. 
 - The TIPI services inside the bundle should be upgraded using CALL TIPI the same as real hardware
-- Latest [github emulation/README.md](https://github.com/jedimatt42/tipi/blob/main/emulation/README.md) details use on real Raspberry PI
+
+## Using a real PI with an emulator
+
+The latest [github emulation/README.md](https://github.com/jedimatt42/tipi/blob/main/emulation/README.md) details use on real Raspberry PI
+
+## Design info
 
 For behind the scenes details on how emulators connect to RIPI, see the [TIPI-Protocol](TIPI-Protocol)
