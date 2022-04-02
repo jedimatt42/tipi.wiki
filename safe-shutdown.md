@@ -16,7 +16,7 @@ Second, the `CALL TIPI` command from BASIC will load TIPI.TIPICFG, and there is 
 
 The World Wide Web is a wonderful thing when looking for info about commodity consumer equipment like a Raspberry PI.
 
-See this article for an versatile single button reset + shutdown option using a momentary switch: [https://gilyes.com/pi-shutdown-button/](https://gilyes.com/pi-shutdown-button/)
+See this article for a versatile single button reset + shutdown option using a momentary switch: [https://gilyes.com/pi-shutdown-button/](https://gilyes.com/pi-shutdown-button/)
 
 If you need to run a power indicator to a more visible location, see this article: [https://howchoo.com/g/ytzjyzy4m2e/build-a-simple-raspberry-pi-led-power-status-indicator](https://howchoo.com/g/ytzjyzy4m2e/build-a-simple-raspberry-pi-led-power-status-indicator)
 
