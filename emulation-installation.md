@@ -47,7 +47,9 @@ You can use a real PI, and the latest SD image. You will have to setup the netwo
 
 Be sure to touch the `ssh` file in the `boot` partition so sshd is enabled. Then you can get in and use raspi-config to setup locale, hostname, and other items.
 
-Enable emulation mode, by running `/home/tipi/emulation/emu_config.sh` and responding to the prompts. On a real Raspberry PI, PDF conversion can be enabled, and you probably don't want tipi_disk mounted via NFS.
+Enable emulation mode, by running `/home/tipi/tipi/emulation/emu_config.sh` and responding to the prompts. On a real Raspberry PI, PDF conversion can be enabled, and you probably don't want tipi_disk mounted via NFS.
+
+In most cases you'll answer 'y' YES to enable emulation websockt, 'n' NO to NFS, and 'y' YES to PDF support.
 
 You should leave the tmpfs and other services as they are for a normal PI setup.
 
