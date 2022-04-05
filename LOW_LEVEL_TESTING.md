@@ -85,7 +85,4 @@ read M5FFD: 0x81, M5FFF: 0xff
 
 This is as low as we can go without a signal analyzer.
 
-If you get some muddled values back, you can try 
-increasing the value of TIPI_SIG_DELAY and rerun
-the script.
 
