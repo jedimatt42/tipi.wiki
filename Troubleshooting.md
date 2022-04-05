@@ -73,3 +73,5 @@ knowing the crubase of the TIPI ( usually >1000 with no jumper when I'm testing,
 
 
 If the 4A won't boot when a TIPI is in, it is usually a short across pins on the bus transceiver chips, the '245, and 3 '244s causing interferance with other addresses in the system. Or an unprogrammed CPLD.. If I recall, that seems to leave the databus active. 
+
+You can also read and write the TIPI registers from the Raspberry PI to validate that communication is working. See [Low Level Testing](LOW_LEVEL_TESTING) for more detail. You must be able to ssh into the PI as user `tipi` to perform this test while the TIPI is wired to the PI.
