@@ -38,7 +38,7 @@ I have written a new command line oriented disk manager, called Force Command, t
 
 ## Q: Is TIPI compatible with all old software?
 
-A: No. See [known-incompatible-software]
+A: No. See [Known-incompatible-software](Known-incompatible-software.html)
 
 ## Q: How do I upgrade the software?
 
