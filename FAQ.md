@@ -38,7 +38,7 @@ I have written a new command line oriented disk manager, called Force Command, t
 
 ## Q: Is TIPI compatible with all old software?
 
-A: No. See [Known-incompatible-software]
+A: No. See [known-incompatible-software]
 
 ## Q: How do I upgrade the software?
 
@@ -62,7 +62,7 @@ A: Yes!  The volume name of anything using the "TIPI." or "DSK4." device name is
 
 ## Q: What is the default root password for the PI sd-card image?
 
-A: There is none. Use sudo.
+A: There is no default root password. Use sudo.
 
 ## Q: What is are the default login credentials for the PI sd-card image?
 
@@ -72,7 +72,7 @@ To change, login with either the provided TELNET client on the TI, or SSH in, an
 
 ## Q: What is the default 'pi' user password?
 
-A: 'raspberry'
+A: 'raspberry', but you should never use this, except to change the password. Login as 'tipi' if you must.
 
 You should change that too!
 
