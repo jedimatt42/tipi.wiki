@@ -2,7 +2,7 @@
 
 Essential support files to get started with TIPI:
 
-* see [Jedimatt42 downloads site](https://www.jedimatt42.com/downloads.html)
+* see [Jedimatt42 downloads site](https://jedimatt42.com/dl)
 
 TI-99/4A Software utilizing unique features of TIPI:
 

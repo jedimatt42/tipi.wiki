@@ -8,7 +8,7 @@ Note: Classic99 enables some TIPI features natively without a PI, primarily TCP 
 
 ## Emulating the PI
 
-A bundle with all the files you require is available at [jedimatt42.com/downloads](https://www.jedimatt42.com/downloads.html)
+A bundle with all the files you require is available at [jedimatt42.com/downloads](https://jedimatt42.com/dl)
 
 This includes a pre-configured raspbian sd-card image to use as a raw drive file with QEMU.
 
