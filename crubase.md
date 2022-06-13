@@ -18,7 +18,7 @@ The pins on the left are all a pull down to ground.
 
 | 8  | 4  | 2  | 1  | CRUBASE | TYPICAL                |
 |----|----|----|----|---------|------------------------|
-| 0  | 0  | 0  | 0  | >1000   | Hard & RAM drives      |
+| 0  | 0  | 0  | 0  | >1000   | Hard & RAM drives*     |
 | 0  | 0  | 0  | 1  | >1100   | TI, Corcomp, Myarc FDC |
 | 0  | 0  | 1  | 0  | >1200   |                        |
 | 0  | 0  | 1  | 1  | >1300   | RS232-1/2              |
@@ -34,6 +34,8 @@ The pins on the left are all a pull down to ground.
 | 1  | 1  | 0  | 1  | >1D00   | Triple Tech Clock      |
 | 1  | 1  | 1  | 0  | >1E00   | SAMS                   |
 | 1  | 1  | 1  | 1  | >1F00   | PCode                  |
+
+`*` Myarc Ramdisk (MEXP-1) responds at crubase >1000 and >1900
 
 The following cards are known to have user set CRUBASE:
 
