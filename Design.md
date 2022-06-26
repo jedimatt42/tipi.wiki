@@ -60,16 +60,16 @@ For the PEB model, the default CRU base will be >1000.
 
 TIPI uses 4 CRU bits for the following purposes:
 
-| CRU No | Function     |
-| ------ | ------------ |
-| 0      | DSR Select   |
-| 1      | RPi Reset    |
-| 2      | DSR Bank A13 |
-| 3      | DSR Bank A14 |
+| CRU No | Function    |
+| ------ | ----------- |
+| 0      | DSR Select  |
+| 1      | RPi Reset   |
+| 2      | DSR ROM A13 |
+| 3      | DSR ROM A14 |
 
-CRU wire number 0 by TI standards is used to page in the DSR ROM for the peripheral.
-For convenience, we will use this to map the IO ports to the Raspberry PI into 
-the TI memory map as well. 
+CRU wire number 0 by TI standards is used to map the DSR ROM for the peripheral 
+into the TMS9900's 0x4000-0x5fff address range. For convenience, we will use this 
+to map the IO ports to the Raspberry PI into the TI memory map as well. 
 
 ### RPi reset signal
 
@@ -85,12 +85,10 @@ you have opened and written to, then the file will not be saved.
 ### DSR Bank Switching
 
 TIPI's current DSR ROM is well within the 8k (minus 8bytes) size limit of the TI memory map.
-However 32K eproms are used. So CRU bits at offset 2 and 3 control the state of the upper 
-address lines. 
+However 32K eproms are used. CRU bits at offset 2 and 3 control the state of the upper 
+address lines of the DSR ROM. 
 
-Currently the DSR build script builds 2 8K ROM images. 1 has DSK0-4 and DSK devices, and the
-other has a WDS1 device. The Level 2 IO routine have appropriate names as well. This is
-controlled by CRU bit offset 3. 
+Currently only bank 0 of the 32K EPROM is populated.
 
 ## Memory Map:
 
@@ -126,11 +124,7 @@ lookup the routines that handle the different device names and named functions.
 
 It is a 32K ROM, CRU bits 2 and 3 control switching in 8k banks. 
 
-If CRU bits 2 and 3 are not-set, then the DSR provides DSK1-4 aliases for level 3
-IO, and level 2 IO routines in the >1x range.
-
-If CRU bits 2 is set, and 3 is not-set, then the DSR provides WSD1 alias for level 3
-IO, and level 2 IO routines in the >4x range. (note: this mode is for debugging issues and may go away in the future)
+Banking switching the ROM is reserved for future expansion. It is currently not utilized.
 
 ### Level 3
 
