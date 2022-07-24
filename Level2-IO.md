@@ -47,6 +47,8 @@ although current directory path settings are maintained for each unit number.
 
 ## Sector READ/WRITE Limitations
 
+Added in July of 2022. Requires July 2022 update of TIPI DSR ROM.
+
 Sector READ/WRITE is only supported for mapped drives, and therefore unit numbers 1-4. Unit 0 is excluded.
 
 If a disk image file is uploaded to the TIPI with the filename extension of `.dsk` or `.DSK` 
