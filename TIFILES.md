@@ -10,7 +10,8 @@ convert them with the actions menu.
 The WebUI and TIPI file share will also extract sector dump or track dump disk images automatically
 upon upload. In this case it will create a directory using the volume name of the disk image, make
 that name unique by adding a number if necessary, and extracting all the files on the disk image as
-TIFILES files inside the new directory.
+TIFILES files inside the new directory. It will also store the sector dump as `.sectors` in the
+newly created directory to service low level sector read/write operations.
 
 External tools can be used as well. 
 
@@ -61,5 +62,5 @@ You should see the same as before, with possibly extra info like a timestamp.
 
 ### Converting a sector dump DSK:
 
-TODO
+Just upload it with the TIPI web-ui.
 
