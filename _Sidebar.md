@@ -8,6 +8,7 @@ Usage:
 * [safe-shutdown](/jedimatt42/tipi/wiki/safe-shutdown)
 * [TIPI-to-PI-Wiring](/jedimatt42/tipi/wiki/TIPI-to-PI-Wiring)
 * [Which-PI](/jedimatt42/tipi/wiki/Which-PI)
+* [Disk-Images](/jedimatt42/tipi/wiki/Disk-Images)
 * [TIFILES](/jedimatt42/tipi/wiki/TIFILES)
 * [Raspberry-PI-configuration](/jedimatt42/tipi/wiki/Raspberry-PI-configuration)
 * [Backup-Restore](/jedimatt42/tipi/wiki/Backup-Restore)
