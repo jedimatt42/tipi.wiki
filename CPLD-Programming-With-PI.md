@@ -13,14 +13,12 @@ There is a software package to program the .jed file from the Raspberry PI GPIO 
 To install, on your Raspberry PI, as user 'tipi'
 
 ```
-# Add repo and key
-curl https://apt.matrix.one/doc/apt-key.gpg | sudo apt-key add -
-echo "deb https://apt.matrix.one/raspbian $(lsb_release -sc) main" | sudo tee /etc/apt/sources.list.d/matrixlabs.list
-sudo apt-get update
-
-# install package
-sudo apt install matrixio-xc3sprog
+cd /home/tipi
+wget https://jedimatt42.com/downloads/xc3sprog_buster.zip
+unzip xc3sprog_buster.zip
 ```
+
+The `xc3sprog` executable will be at `/home/tipi/xc3sprog/build/xc3sprog`
 
 ## Wiring
 
@@ -63,7 +61,7 @@ You should have a file named tipi_top.jed
 Test that the JTAG chain recognizes the CPLD
 
 ```
-sudo xc3sprog -c sysfsgpio_creator
+sudo /home/tipi/xc3sprog/build/xc3sprog -c sysfsgpio_creator
 ```
 
 You should see:
@@ -83,7 +81,7 @@ JTAG loc.:   0  IDCODE: 0x59608093  Desc:                      XC95144XL Rev: E 
 Program the CPLD
 
 ```
-sudo xc3sprog -v -c sysfsgpio_creator -p 0 tipi_top.jed:w
+sudo /home/tipi/xc3sprog/build/xc3sprog -v -c sysfsgpio_creator -p 0 tipi_top.jed:w
 ```
 
 When it is complete you should see:

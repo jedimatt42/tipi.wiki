@@ -25,10 +25,37 @@ Watch that for a little bit... it may still be making progress. Typically you'll
 If you think it is complete, try this command:
 
 ```
-sudo systemctl status tipi*
+sudo systemctl status 'tipi*'
 ```
 
 You should see tipi.service, tipiweb.service, tipimon.service, and tipiwatchdog.service all running.
+
+### Manually Run the tipi.service
+
+If there is no /var/log/tipi/tipi.log, then service startup is failing somewhere... you can manually run the service and see the output to the terminal:
+
+```
+sudo systemctl stop tipi.service
+cd /home/tipi/tipi/services
+./tipi.sh
+```
+
+That temporarily stops the tipi.service from being in the Operating System's control.
+Then we run the service script. It should output something similar to:
+
+```
+checking for operation mode...
+TIPI_SIG_DELAY=150
+```
+
+The value of the TIPI_SIG_DELAY may vary depending on the type of Raspberry PI you are using.
+
+Further output should end up in the /var/log/tipi/tipi.log. But of course, if you are here, that didn't happen. So hopefully your errors will indicate to the support forum, what needs 
+to be done to remedy your issues.
+
+Note, `sudo systemctl stop tipi.service` was temporary. You may restore that with `sudo systemctl restart tipi.service`, however it will restart automatically on reboot.
+
+### Re-upgrade
 
 If that is not the case, something went horribly wrong. You can attempt to recover by re-running the post-upgrade.sh script:
 
