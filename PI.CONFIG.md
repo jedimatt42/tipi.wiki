@@ -103,7 +103,7 @@ And example of changing it back to MIXED:
 
 ## Eager Writing
 
-Normally TIPI does not write record files on when OPEN, or WRITE PAB opcodes are performed. It waits until CLOSE. Some software may have taken advantage of the fact that the legacy disk controllers create files up front and can then use lvl2 io access to further manipulate them, they may need eager writing so that as soon as any change is performed the file will be written to the host file system. To turn eager writing on, set the PI.CONFIG value to 'on' (in lowercase)
+Normally TIPI does not write record files when OPEN, or WRITE PAB opcodes are performed. It waits until CLOSE. Some software may have taken advantage of the fact that the legacy disk controllers create files up front and can then use lvl2 io access to further manipulate them, they may need eager writing so that as soon as any change is performed the file will be written to the host file system. To turn eager writing on, set the PI.CONFIG value to 'on' (in lowercase)
 
 ```
 10 OPEN #1:"PI.CONFIG", OUTPUT
