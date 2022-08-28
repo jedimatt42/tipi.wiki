@@ -12,6 +12,7 @@ They may be other compatibility issues and we should catalog them so they can be
 | --- | --- | --- |
 | Myarc Disk Manager 5 | No | Only designed for Myarc disk controller anyway... |
 | Disk Manager II | No | Only designed for TI Disk Memory System anyway. ( TI Floppy Disk Controller ) |
+| Microsoft Multiplan | Yes | Cannot save a file if one by the same name doesn't already exist - easy to workaround |
 
 ## Former Issues that have been corrected
 | INFOCOM games on whtech | Yes | workaround, run EA5 PROGRAM directly, skipping the XB LOAD program. |
