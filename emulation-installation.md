@@ -55,6 +55,18 @@ You should leave the tmpfs and other services as they are for a normal PI setup.
 
 The tipi service needs to be restarted... either reboot or run `sudo systemctl restart tipi.service`
 
+### Configuring js99er.net
+
+1. Go to [http://js99er.net](http://js99er.net) in your web-browser.
+2. Make sure the browser is wide enough to see the configuration tabs on the right.
+3. Select the 'Options' configuration tab. It may need `>` scrolling to the right to see it.
+4. In the `TIPI Emulation` field, select `Full TIPI Emulation`
+5. In the `RPi Emulator` field, enter the websocket url to your Raspberry PI: `ws:tipi.local:9900/tipi`
+
+(you can replace `tipi.local` with your Raspberry PI's hostname or ip address)
+
+6. The js99er emulation should restart when you change the websocket url. If it did not, use the `Reset` button in the button bar at the bottom of the page.
+
 ## Notes
 
 - The Qemu windows bundle hasn't been updated in a while. You can use the latest TIPI 2.x sdimage instead
