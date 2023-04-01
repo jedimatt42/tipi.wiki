@@ -20,7 +20,7 @@ file into a linux QEMU command line. It is a simple script just capturing the re
 
 TIPI is not an emulation of TI-99/4A hardware. It is a unique and independent implementation of storage, network, and other peripherals. Emulation in this context refers to TI-99/4A emulators that support TIPI features.
 
-- js99er.net supports connecting to a running set of TIPI services either on a real Raspberry PI or through a QEMU based PI emulation running the real TIPI services. Note: be sure to use `HTTP://js99er.net` and not the HTTPS url.
+- js99er.net supports connecting to a running set of TIPI services either on a real Raspberry PI or through a QEMU based PI emulation running the real TIPI services.
 - MAME v0.242 adds TIPI support (in early development, not stable): [Atariage MAME Release Thread](https://atariage.com/forums/topic/259551-new-mame-release/?do=findComment&comment=5032740)
 - Classic99 implements some TIPI device and message level protocols directly. It is baked in.
 
@@ -57,8 +57,11 @@ The tipi service needs to be restarted... either reboot or run `sudo systemctl r
 
 Notes: 
 - The bundle hasn't been updated in a while. 
-- The TIPI services inside the bundle should be upgraded using CALL TIPI the same as real hardware
+- The TIPI services inside the bundle should be upgraded using CALL TIPI the same as real hardware.
+- use `http://js99er.net` as the https: scheme will trigger browser restrictions that prevent the 
+  websocket from connecting.
+
 
 ## Design info
 
-For behind the scenes details on how emulators connect to RIPI, see the [TIPI-Protocol](TIPI-Protocol)
+For behind the scenes details on how emulators connect to TIPI, see the [TIPI-Protocol](TIPI-Protocol)
