@@ -55,9 +55,11 @@ You should leave the tmpfs and other services as they are for a normal PI setup.
 
 The tipi service needs to be restarted... either reboot or run `sudo systemctl restart tipi.service`
 
-Notes: 
-- The bundle hasn't been updated in a while. 
-- The TIPI services inside the bundle should be upgraded using CALL TIPI the same as real hardware.
+## Notes
+
+- The Qemu windows bundle hasn't been updated in a while. You can use the latest TIPI 2.x sdimage instead
+  of the one included in the bundle.
+- The TIPI services should be upgraded using CALL TIPI the same as real hardware.
 - use `http://js99er.net` as the https: scheme will trigger browser restrictions that prevent the 
   websocket from connecting.
 
