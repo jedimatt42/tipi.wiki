@@ -13,11 +13,11 @@ They may be other compatibility issues and we should catalog them so they can be
 | Myarc Disk Manager 5 | No | Only designed for Myarc disk controller anyway... |
 | Disk Manager II | No | Only designed for TI Disk Memory System anyway. ( TI Floppy Disk Controller ) |
 | Microsoft Multiplan | Yes | Cannot save a file if one by the same name doesn't already exist - easy to workaround |
+| INFOCOM games on whtech | Yes | workaround, run EA5 PROGRAM directly, skipping the XB LOAD program. Or use versions here: https://forums.atariage.com/topic/310193-lost-treasures-of-infocom-refresh |
 
 ## Former Issues that have been corrected
 | Title | Usable | Issue, Notes or Workaround |
 | --- | --- | --- |
-| INFOCOM games on whtech | Yes | workaround, run EA5 PROGRAM directly, skipping the XB LOAD program. |
 | PLATO | No | requires disk image support |
 | TI-Forth | No | requires disk image support |
 | fb-Forth | Yes | TI-Forth block routines require disk image support. CAT routine requires sector io |
