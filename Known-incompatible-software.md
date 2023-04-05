@@ -15,6 +15,8 @@ They may be other compatibility issues and we should catalog them so they can be
 | Microsoft Multiplan | Yes | Cannot save a file if one by the same name doesn't already exist - easy to workaround |
 
 ## Former Issues that have been corrected
+| Title | Usable | Issue, Notes or Workaround |
+| --- | --- | --- |
 | INFOCOM games on whtech | Yes | workaround, run EA5 PROGRAM directly, skipping the XB LOAD program. |
 | PLATO | No | requires disk image support |
 | TI-Forth | No | requires disk image support |
