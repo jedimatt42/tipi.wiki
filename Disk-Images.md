@@ -9,7 +9,7 @@ list of contained files.
 
 The volume name is derived from the directory name mapped to the device name.
 The disk space is fixed. Free space is always reported as just 2 sectors used of
-the user definable total sector count. See [PI.CONFIG](/jedimatt42/tipi/wiki/PI.CONFIG) for configuration
+the user definable total sector count. See [PI.CONFIG](PI.CONFIG) for configuration
 details.
 
 TIPI does not emulate the 127 entry limit in the TI filesystem. 
