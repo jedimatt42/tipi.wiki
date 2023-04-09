@@ -38,8 +38,68 @@ example path name:
 
 This will write the file without encapsulating in a TIFILES format FIAD. With this, records will be written as provided to the file. No end-of-line is automatically appended. It is then possible to create binary file formats for other platforms.
 
+## JSON Support
+
+Native files, via local devices such as `TIPI.` and `DSK1.`, or the `PI.http://...` and `PI.https://...` handlers can be opened in a structured JSON mode that eases consuming of JSON data from internet services.
+
+Using the device option `?J`, such as `PI.?J.http://example.com/json` will cause TIPI to parse the file data as a json structure. 
+
+Example (TIDBIT style XB):
+
+```
+MAIN:
+	URL$="https://api.open-meteo.com/v1/forecast?latitude=32.46&longitude=-86.46&current_weather=true&temperature_unit=fahrenheit&windspeed_unit=mph&precipitation_unit=inch"
+READDATA:
+	OPEN #1:"PI.?J."&URL$,DISPLAY ,VARIABLE 254
+	PRINT #1:"current_weather.temperature"
+	LINPUT #1:TEMP$
+	PRINT #1:"current_weather.winddirection"
+	LINPUT #1:WD$
+	PRINT #1:"current_weather.windspeed"
+	LINPUT #1:WS$
+	CLOSE #1
+SHOW:
+	PRINT "Temp: "&TEMP$
+	PRINT "Wind speed: "&WS$
+	PRINT "Direction: "&WD$
+```
+
+This works best if opened in the default `APPEND` mode. Each write to the file will use the value written as a [JMESPath](https://jmespath.org/tutorial.html) query expression. The result of the query will be made available to the 4A as the set of records that can be read. Each write will query the original data, and set a new set of records, and reset the current record counter to 0. 
+
+Simple strings, numbers, and booleans are presented in DISPLAY mode to the 4A without adornments such as surrounding quotes.
+
+The URL in the above example returns data in the form of: 
+
+```json
+{
+  "latitude":12.3456789,
+  "longitude":12.3456789,
+  "generationtime_ms":0.2345655987548828,
+  "utc_offset_seconds":0,
+  "timezone":"GMT",
+  "timezone_abbreviation":"GMT",
+  "elevation":67.0,
+  "current_weather":{
+    "temperature":50.6,
+    "windspeed":12.0,
+    "winddirection":66.0,
+    "weathercode":3,
+    "is_day":1,
+    "time":"2023-04-08T23:00"
+  }
+}
+```
+
+When the JMESPath query expression `current_weather.temperature` is written, the next record read will return `50.6`.
+
+If the result of the query is still a more complex JSON object or array, then the records available to read are a compact form with any object keys ordered.
+
+If the result of the query is an error, such as for a malformed query expression, then the records available to read are the error message.
+
 ## References
 
 For details on xbas99, see the xdt99 suite: https://github.com/endlos99/xdt99
 
 For details on Tidbit, see https://github.com/dnotq/tidbit
+
+For details on JMESPath, see https://jmespath.org/tutorial.html
