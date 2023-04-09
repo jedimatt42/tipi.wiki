@@ -2,7 +2,7 @@
 
 Usage:
 
-* [Why-TIPI](/jedimatt42/tipi/wiki/Why-TIPI)
+* [Why-TIPI](Why-TIPI)
 * [tipi-installation](/jedimatt42/tipi/wiki/tipi-installation)
 * [tipipeb-installation](/jedimatt42/tipi/wiki/tipipeb-installation)
 * [safe-shutdown](/jedimatt42/tipi/wiki/safe-shutdown)
