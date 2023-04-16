@@ -11,6 +11,7 @@ TI-99/4A in a consistent and enabling manner.
 * Long file names are supported.
 * Device, directory, and file names are case-sensitive.
 * '/' and '\\' are mapped to '.' on the host file system.
+* '#?' is a wildcard expression.
 
 The name of the TIFILES file on the host filesystem is used by TIPI. Any embedded filename is ignored. This allows renaming files from your adjacent PC without repercussions or special tools.
 
@@ -33,3 +34,16 @@ Many programmers in the past, have restricted the entry of lowercase letters whe
 This is all true for directory names as well. 
 
 All tipi device names are upppercase. 
+
+## Wildcards `#?`
+
+When TIPI matches a wildcard expression, it sorts all the items that match by name, and selects the first appropriate item. Each `#?` in the filepath expression matches any characters in the name of a directory or file. The wildcard expression does not span directory separators.
+
+When finding a match against a directory name, it will ignore files that would otherwise match the directory wildcard expression.
+
+If the operation using the wildcarded filename is a PROGRAM image LOAD, then TIPI will match against the first file that is a PROGRAM image, or convertable native file, ignoring directories and other types of files that might otherwise have matched by name.
+
+The wildcard expression may be used in multiple directory portions and the filename portion of the filepath in the same filepath.
+
+
+
