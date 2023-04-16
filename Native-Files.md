@@ -66,7 +66,9 @@ SHOW:
 
 This works best if opened in the default `APPEND` mode. Each write to the file will use the value written as a [JMESPath](https://jmespath.org/tutorial.html) query expression. The result of the query will be made available to the 4A as the set of records that can be read. Each write will query the original data, and set a new set of records, and reset the current record counter to 0. 
 
-Simple strings, numbers, and booleans are presented in DISPLAY mode to the 4A without adornments such as surrounding quotes.
+If the result of the query is still a more complex JSON object, then the records available to read are a compact form with any object keys ordered.
+
+TIPI takes JMESPath one step further to make this data easier to extract. Simple strings, numbers, and booleans are presented in DISPLAY mode to the 4A without adornments such as surrounding quotes.
 
 The URL in the above example returns data in the form of: 
 
@@ -92,7 +94,24 @@ The URL in the above example returns data in the form of:
 
 When the JMESPath query expression `current_weather.temperature` is written, the next record read will return `50.6`.
 
-If the result of the query is still a more complex JSON object or array, then the records available to read are a compact form with any object keys ordered.
+If the result of the query is an array, then the elements of the array are presented to the 4A as the subsequent records to be read. For instance if you have the following JSON:
+
+```json
+{
+  "fun": [ "one", 2, { "name": "three" }, [ "nested", "array" ] ]
+}
+```
+
+If you then query for `fun`, you will get the following records:
+
+```
+one
+2
+{"name":"three"}
+["nested","array"]
+```
+
+JMESPath query expressions also have the power to transform or rearrange the data. A smart TI programmer should be able to combine that with the parsing logic of TI BASIC's DISPLAY records, to produce results that are easy to consume.
 
 If the result of the query is an error, such as for a malformed query expression, then the records available to read are the error message.
 
