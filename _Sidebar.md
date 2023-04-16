@@ -46,6 +46,7 @@ Details:
 * [Extension-UDP](Extension-UDP)
 * [Extension-TLS](Extension-TLS)
 * [Extension-LOG](Extension-LOG)
+* [PABMessaging](PABMessaging)
 * [Known-incompatible-software](Known-incompatible-software)
 * [crubase](crubase)
 * [Design](Design)
