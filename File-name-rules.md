@@ -45,5 +45,5 @@ If the operation using the wildcarded filename is a PROGRAM image LOAD, then TIP
 
 The wildcard expression may be used in multiple directory portions and the filename portion of the filepath in the same filepath.
 
-
+Note, when using a wildcard on an EA5 filename you must include the last letter of the filename explicitly for the EA5 loader to process multi-file memory images. EA5 loaders increment the last character in the previous filename to load the next segment of the memory image.
 
