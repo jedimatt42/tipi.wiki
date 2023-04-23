@@ -155,7 +155,7 @@ To add `TIPI.MYPROJECTS.ASM.` to the list of dirs code similar to the following 
 
 ```
 100 SK$="NATIVE_TEXT_DIRS"
-110 AV$="SOMENEW.DIR."
+110 AV$="MYPROJECTS.ASM."
 120 OPEN #1:"PI.CONFIG",UPDATE,VARIABLE 254
 130 LINPUT #1:L$
 140 EQ=POS(L$,"=",1)
