@@ -26,6 +26,7 @@ However URI mappings are intended for programatic use to circumvent 256 characte
 * WIFI_PSK
 * EAGER_WRITE
 * HOST_EOL
+* NATIVE_TEXT_DIRS
 
 ### Not present by default
 
@@ -134,6 +135,40 @@ To set it back to Windows style, set the value to 'CRLF'. Case matters.
 
 Only `CRLF` and `LF` are valid values. Invalid values will behave as though it is set to `CRLF`.
 
+## Native Text Directories
+
+Directories on TIPI can be marked for writing native files by default, as though the device name always has the `?W` flag specified. To do this, write the 
+`NATIVE_TEXT_DIRS` key to the `PI.CONFIG` file, with a comma separated list of TIPI directories. All files in any subdirectories of an included directory will also 
+default to the `?W` behavior.
+
+`PI.CONFIG` can be opened with a record length from 80 to 254, so that longer entries may be set.
+
+To set the NATIVE_TEXT_DIRS to include TIPI.SOURCECODE. use code similar to the following:
+
+```
+10 OPEN #1:"PI.CONFIG", OUTPUT, VARIABLE 254
+20 PRINT #1:"NATIVE_TEXT_DIRS=SOURCECODE."
+30 CLOSE #1
+```
+
+To add `TIPI.MYPROJECTS.ASM.` to the list of dirs code similar to the following should work:
+
+```
+100 SK$="NATIVE_TEXT_DIRS"
+110 AV$="SOMENEW.DIR."
+120 OPEN #1:"PI.CONFIG",UPDATE,VARIABLE 254
+130 LINPUT #1:L$
+140 EQ=POS(L$,"=",1)
+150 K$=SEG$(L$,1,EQ-1)
+160 IF K$<>SK$ THEN 130
+170 V$=SEG$(L$,EQ+1,LEN(L$))
+180 IF LEN(V$)>0 THEN V$=V$&","
+190 V$=V$&AV$
+200 PRINT V$
+210 PRINT #1:SK$&"="&V$
+220 CLOSE #1
+```
+
 ## Sector Count
 
 The default value is 1440, but can be changed if you need to simulate a smaller or larger disk drives behavior. Write `SECTOR_COUNT=720` and your catalog volume descriptions will report based on the new value.
@@ -147,6 +182,8 @@ The default value is 1440, but can be changed if you need to simulate a smaller 
 Not used.
 
 ## TIPI_SIG_DELAY
+
+REMOVED: version 3.0 of TIPI no longer consumes this setting.
 
 This setting can be changed to potentially improve performance and reliability. Higher number will be more reliable. Lower number will be faster.
 

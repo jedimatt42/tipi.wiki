@@ -30,6 +30,8 @@ This will create a file on the `TIPI.` drive in the `SOMEDIR` directory named `S
 
 By default, the end-of-line character used when writing files in this mode is MS Windows CR + LF format. If you want Unix end of line, see the HOST_EOL setting in [PI.CONFIG](PI.CONFIG)
 
+If you want to set the native text file behavior to be the default for all files in some set of directories, see the NATIVE_TEXT_DIRS setting in [PI.CONFIG](PI.CONFIG)
+
 ### ?X - force headerless
 
 example path name:
