@@ -141,6 +141,15 @@ Directories on TIPI can be marked for writing native files by default, as though
 `NATIVE_TEXT_DIRS` key to the `PI.CONFIG` file, with a comma separated list of TIPI directories. All files in any subdirectories of an included directory will also 
 default to the `?W` behavior.
 
+Files written in DISPLAY VARIABLE 80 format will be saved as plain text files without a TIFILES FIAD header. 
+This is supported by OPEN, READ, WRITE, STATUS, CLOSE, direct-input and direct-output file access.
+
+When cataloging a directory that NATIVE_TEXT_DIRS applies to, any file that does not have a TIFILES FIAD header, will be listed as a DISPLAY VARIABLE 80 file. 
+The catalog size entry, which is normally the sector count, will be the line count of the native text file. Without NATIVE_TEXT_DIRS applied, a catalog normally 
+list such files as DISPLAY FIXED 128.
+
+### Configuring from BASIC
+
 `PI.CONFIG` can be opened with a record length from 80 to 254, so that longer entries may be set.
 
 To set the NATIVE_TEXT_DIRS to include TIPI.SOURCECODE. use code similar to the following:

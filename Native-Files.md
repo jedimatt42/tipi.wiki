@@ -22,7 +22,7 @@ Classic99 introduces an option to modify when native files are written. Some of 
 
 ### ?W - write text
 
-example path name:
+Example path name:
 
 `TIPI.?W.SOMEDIR.SOMEFILE` 
 
@@ -34,7 +34,7 @@ If you want to set the native text file behavior to be the default for all files
 
 ### ?X - force headerless
 
-example path name:
+Example path name:
 
 `TIPI.?X.SOMEDIR.SOMEFILE`
 
