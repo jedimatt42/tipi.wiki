@@ -10,11 +10,17 @@ However URI mappings are intended for programatic use to circumvent 256 characte
 ### Default Map Keys
 
 * AUTO
+* CS1_FILE
 * DIR_SORT
 * DSK1_DIR
 * DSK2_DIR
 * DSK3_DIR
 * DSK4_DIR
+* DSK5_DIR
+* DSK6_DIR
+* DSK7_DIR
+* DSK8_DIR
+* DSK9_DIR
 * MOUSE_SCALE (deprecated)
 * SECTOR_COUNT
 * TIPI_NAME (deprecated)
@@ -73,6 +79,26 @@ Here is an example that prints the configuration:
 20 INPUT #1:A$
 30 PRINT A$
 40 GOTO 20
+```
+
+## Cassette file mapping
+
+There are a few programs that only support storing data with the CS1 tape device.
+
+CS1_FILE can be set to the path of a file to allow overriding access to the console cassette device driver. This requires a 
+TIPI ROM update from August 2023. If the CS1_FILE mapping is empty, then TIPI rejects the request and allows the console 
+DSRLNK routine to continue searching and find the actual GROM cassette driver. If it is set, then TIPI will handle the 
+request just like it handles other file requests. This does not involve any audio format. Files created with this will be
+in normal TIFILES format. Automatic native file transformations such as loading a GAME/TB text file as a PROGRAM image
+file are supported. If set to a file that does not exist, it will be created with the next OPEN or SAVE operation to the
+CS1 device. Unlike the DSKn_DIR mappings, this should be mapped to a filepath that includes a filename part. 
+
+To set the mapping to Tunnels of Doom game Pennies and Prizes in your TIPI.TOD. directory:
+
+```
+10 OPEN #1:"PI.CONFIG", OUTPUT
+20 PRINT #1:"CS1_FILE=TOD.PENNIES"
+30 CLOSE #1
 ```
 
 ## Timezone setting

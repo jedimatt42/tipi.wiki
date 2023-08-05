@@ -15,13 +15,14 @@ CALL TIPI
 A typical view is something like:
 
 ```
-TIPICFG v9   PI-Version: 1.42
+TIPICFG v12  PI-Version: 3.20
 CRUBASE: 1100        IP: 192.168.1.48
-DSR Build: 2018-04-19T21:37:02-07:00
+DSR Build: 2023-08-04T16:52:11-07:00
 ----------------------------------------
 
 ----------------------------------------
-Drive Mappings
+Drive Mappings          A) AUTO=on
+  C) CS1 =
   1) DSK1=DISKS.INFOCOM.DEADLINE
   2) DSK2=
   3) DSK3=
@@ -32,9 +33,8 @@ Drive Mappings
 ----------------------------------------
 WiFi Settings
   S) SSID=sillyname
-  P)  PSK=secret
+  P)  PSK=**************
 ----------------------------------------
-
 
 ----------------------------------------
 CFG: Q)uit, R)eload
@@ -48,7 +48,7 @@ The top of the display provides various pieces of information including:
 * version of TIPI's raspberry pi software
 * version of the DSR Eprom (as a date)
 
-Next we have the drive/device mappings that allow using DSK1-4, and URI1-3 as shortcuts. The rules for what values can be in the mappings are defined in [PI.CONFIG](PI.CONFIG).
+Next we have the drive/device mappings that allow using CS1, DSK1-4, and URI1-3 as shortcuts. The rules for what values can be in the mappings are defined in [PI.CONFIG](PI.CONFIG).
 
 Press the number or letter next to the mapping to begin editing. Editing features arrow keys, F1, F3 (both have bugs). Spaces are not allowed. A quick way to truncate is to insert a space.
 

@@ -8,7 +8,16 @@
 * DSK2. - " "
 * DSK3. - " "
 * DSK4. - " "
+* DSK5. - " "
+* DSK6. - " "
+* DSK7. - " "
+* DSK8. - " "
+* DSK9. - " "
 * DSK.  - Volume name search device
+
+## Cassette device name:
+
+* CS1 - Mappable to a file to override console CS1 device
 
 Manage DSK1-4 mappings in [PI.CONFIG](PI.CONFIG) or with [TIPICFG](TIPICFG) program.
 
