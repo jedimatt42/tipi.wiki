@@ -47,13 +47,13 @@ You can use a real PI, and the latest SD image. You will have to setup the netwo
 
 Be sure to touch the `ssh` file in the `boot` partition so sshd is enabled. Then you can get in and use raspi-config to setup locale, hostname, and other items.
 
-Enable emulation mode, by running `/home/tipi/tipi/emulation/emu_config.sh` and responding to the prompts. On a real Raspberry PI, PDF conversion can be enabled, and you probably don't want tipi_disk mounted via NFS.
+Enable emulation mode, by running `/home/tipi/tipi/emulation/emu_config.sh` and responding to the prompts. On a real Raspberry PI, PDF conversion can be enabled, and you probably don't want tipi_disk mounted via NFS. Or, you can use the TIPI web-ui `Tools` -> `Emulation Mode` end select `Emulator Websocket Mode` and press `Submit`
 
-In most cases you'll answer 'y' YES to enable emulation websockt, 'n' NO to NFS, and 'y' YES to PDF support.
+In most cases you'll answer 'y' YES to enable emulation websocket, 'n' NO to NFS, and 'y' YES to PDF support.
 
 You should leave the tmpfs and other services as they are for a normal PI setup.
 
-The tipi service needs to be restarted... either reboot or run `sudo systemctl restart tipi.service`
+The tipi service needs to be restarted if using the commandline tool. Run `sudo systemctl restart tipi.service`. The web-ui will do this automatically.
 
 ### Configuring js99er.net
 
@@ -61,7 +61,7 @@ The tipi service needs to be restarted... either reboot or run `sudo systemctl r
 2. Make sure the browser is wide enough to see the configuration tabs on the right.
 3. Select the 'Options' configuration tab. It may need `>` scrolling to the right to see it.
 4. In the `TIPI Emulation` field, select `Full TIPI Emulation`
-5. In the `RPi Emulator` field, enter the websocket url to your Raspberry PI: `ws:tipi.local:9900/tipi`
+5. In the `RPi Emulator` field, enter the websocket url to your Raspberry PI: `ws:tipi.local:9901/tipi`
 
 (you can replace `tipi.local` with your Raspberry PI's hostname or ip address)
 
