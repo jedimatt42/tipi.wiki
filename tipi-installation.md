@@ -29,8 +29,8 @@ If you just have a speech synthesizer and 32k card, they do not use a crubase, s
 ## Setup the micro-sd
 
 Download the SD Card Image for your Raspberry PI. The image 
-should work on both a Raspberry PI 3, and a PI Zero W. It is
-based on the raspbian image, with the TIPI services 
+should work on all TIPI supported variants of PI boards. It is
+based on the Raspberry PI OS Lite image, with the TIPI services 
 pre-installed, along with optimized use of ramdisk to extend 
 SD card life. 
 
@@ -38,8 +38,10 @@ The SD Card Image is on my [Downloads](https://jedimatt42.com/dl)
 page in the TIPI section.
 
 Flash the SD Card Image to a 2GB or greater micro-sd card. 
-I would recommend using [Etcher](https://etcher.io/) to flash 
-the image. It is supported for Linux, Windows and OS X.
+It is recommended to use Raspberry PI Imager to flash 
+our TIPI image. It is supported for Linux, Windows and OS X.
+When flashing, under `Choose OS` select `Custom` and then 
+select the zipped image you downloaded from [Downloads](https://jedimatt42.com/dl).
 
 ## Connect to the PI
 

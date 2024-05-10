@@ -43,8 +43,10 @@ The SD Card Image is on my [Downloads](https://jedimatt42.com/dl)
 page in the TIPI section.
 
 Flash the SD Card Image to a 2GB or greater micro-sd card. 
-I would recommend using [Etcher](https://etcher.io/) to flash 
-the image. It is supported for Linux, Windows and OS X.
+It is recommended to use Raspberry PI Imager to flash 
+our TIPI image. It is supported for Linux, Windows and OS X.
+When flashing, under `Choose OS` select `Custom` and then 
+select the zipped image you downloaded from [Downloads](https://jedimatt42.com/dl).
 
 ## Optional - Mount the PI 3/3+
 

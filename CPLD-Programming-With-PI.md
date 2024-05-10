@@ -47,6 +47,10 @@ Plug your TIPI board back into the PEB, and turn it on.
 Let your computer boot, and become idle, like sitting at an MDOS prompt
 or the TI title screen.
 
+The CPLD (Xilinx chip) must be provided power other than through the programming port.
+This can be in system from the PEB, or 4A depending on the card. On my workbench I 
+typically provide 5v bench power to the ROM socket which then powers the board.
+
 ## Download .jed file
 
 ```
