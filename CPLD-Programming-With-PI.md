@@ -6,14 +6,22 @@ female to female connectors.
 
 ## Installing xc3sprog
 
+| NOTE |
+| ---- |
+| The following instructions are for Raspberry PI OS Buster. They do not work on Bullseye or Bookworm. It depends on libraries that are no longer available on newer Raspberry PI OS versions. |
+| An old Raspberry PI OS TIPI image based on Buster is available here: [tipi-sdimage-buster-2.37.zip](https://jedimatt42.com/downloads/xc3sprog_buster.zip) |
+| For newer versions such as bookworm, you will likely require a USB ftdi cable, and the official `xc3sprog` package installed |
+
 There is a software package to program the .jed file from the Raspberry PI GPIO pins.  
 
 [xc3sprog](https://github.com/matrix-io/xc3sprog)
+
 
 To install, on your Raspberry PI, as user 'tipi'
 
 ```
 cd /home/tipi
+sudo apt install libftdi1
 wget https://jedimatt42.com/downloads/xc3sprog_buster.zip
 unzip xc3sprog_buster.zip
 ```
