@@ -17,7 +17,7 @@ There is a software package to program the .jed file from the Raspberry PI GPIO 
 [xc3sprog](https://github.com/matrix-io/xc3sprog)
 
 
-To install, on your Raspberry PI, as user 'tipi'
+To install, on your `Buster` based Raspberry PI, as user 'tipi'
 
 ```
 cd /home/tipi
