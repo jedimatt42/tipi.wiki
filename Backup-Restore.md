@@ -7,7 +7,7 @@ TIPI's Raspberry PI. Copy the contents of these shares to another device (like y
 and then to restore them, copy them back to the respective shares on after flashing a 
 fresh SD card image, and configuring your TIPI for network access.
 
-## (since v2.28) WebUI
+## WebUI (since v2.28)
 
 In the Tools menu of the `http://tipi.local:9900/` web-ui you can navigate to the
 `Backup & Restore` page. 
