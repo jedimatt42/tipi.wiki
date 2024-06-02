@@ -21,6 +21,7 @@ Usage:
 * [emulation-installation](emulation-installation)
 * [Cloud Storage](Cloud)
 * [TIPI Sharing](TipiSharing)
+* [Updates](Updates)
 
 Details:
 
