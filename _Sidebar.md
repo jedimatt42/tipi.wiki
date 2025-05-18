@@ -22,6 +22,7 @@ Usage:
 * [Cloud Storage](Cloud)
 * [TIPI Sharing](TipiSharing)
 * [Updates](Updates)
+* [Windows 11](Windows11)
 
 Details:
 
